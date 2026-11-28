@@ -13,6 +13,7 @@
       url = "github:systemfsoftware/comment-checker";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    dprint.url = "github:systemfsoftware/dprint";
     pnpm-release-management = {
       url = "github:systemfsoftware/pnpm-release-management/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,7 +28,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, comment-checker, pnpm-release-management, systemfsoftware, importPnpmLock }:
+  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, systemfsoftware, importPnpmLock }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = fn: nixpkgs.lib.genAttrs systems (system: fn nixpkgs.legacyPackages.${system});
@@ -36,7 +37,6 @@
       packages = forEachSystem (pkgs:
         let
           system = pkgs.stdenv.hostPlatform.system;
-          dprint = pkgs.callPackage ./nix/dprint.nix { dprintConfig = ./dprint.json; };
           unwrapped = comment-checker.packages.${system}.comment-checker;
           sandboxed = pkgs.callPackage ./nix/comment-checker-sandbox.nix {
             comment-checker = unwrapped;
@@ -61,7 +61,7 @@
             pnpm = pkgs.pnpm_12;
           };
         in {
-          inherit dprint sandbox pnpm-store;
+          inherit sandbox pnpm-store;
           inherit (workspace) workspace-tarballs;
           sandbox-proofs = (pkgs.callPackage "${pnpm-release-management}/nix/sandbox/proofs.nix" {
             inherit pkgs sandbox;
@@ -69,7 +69,6 @@
           }).sandbox-proofs;
           comment-checker = sandboxed;
           comment-checker-unwrapped = unwrapped;
-          default = dprint;
         });
 
       devShells = forEachSystem (pkgs:
@@ -92,7 +91,7 @@
         in {
         default = pkgs.mkShell {
           packages = [
-            own.dprint
+            dprint.packages.${pkgs.stdenv.hostPlatform.system}.default
             own.comment-checker
             own.sandbox
             pnpm-release-management.packages.${pkgs.stdenv.hostPlatform.system}.release-tools
