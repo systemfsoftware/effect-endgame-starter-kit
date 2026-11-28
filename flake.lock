@@ -30,11 +30,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1793755300,
-        "narHash": "sha256-z7ncO4ncaI+Pk9e7j5hE/cd22T+tDZa3bXEV6cQ0mxs=",
+        "lastModified": 1795636064,
+        "narHash": "sha256-KNVSNia06q4Myh7cMv5jJh4FMPLASpdbrpU41oKy3As=",
         "owner": "systemfsoftware",
         "repo": "comment-checker",
-        "rev": "6222c08a8d7543ff91b4b55b751e756c5828ca3e",
+        "rev": "4ac007e3f73b7d649b6f28fb8499dd1f518dccc9",
         "type": "github"
       },
       "original": {
