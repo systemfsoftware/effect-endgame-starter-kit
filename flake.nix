@@ -37,10 +37,8 @@
       packages = forEachSystem (pkgs:
         let
           system = pkgs.stdenv.hostPlatform.system;
-          unwrapped = comment-checker.packages.${system}.comment-checker;
-          sandboxed = pkgs.callPackage ./nix/comment-checker-sandbox.nix {
-            comment-checker = unwrapped;
-          };
+          unwrapped = comment-checker.packages.${system}.comment-checker-unwrapped;
+          sandboxed = comment-checker.packages.${system}.comment-checker;
           pnpm-store = pnpm-release-management.lib.mkPnpmConsumerStore {
             inherit pkgs;
             pname = "starter";
