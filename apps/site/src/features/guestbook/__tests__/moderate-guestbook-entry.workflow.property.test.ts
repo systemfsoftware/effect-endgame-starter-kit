@@ -72,21 +72,39 @@ const takes = ([from, on, to]: Move) => (events: ReadonlyArray<LifecycleEvent>):
 describe('moderateGuestbookEntry — a visitor event moves an entry along R1, or is refused', () => {
   it.prop(
     '∀e_ReachedState_∈EntryState',
-    { of: { events: S.Array(LifecycleEvent) }, subject: moderateGuestbookEntry },
-    (subject, { events }) => walk(subject, events).every(({ after }) => S.is(EntryState)(after)),
+    {
+      of: [S.Array(LifecycleEvent)],
+      subject: moderateGuestbookEntry,
+      cover: { reachesFlagged: [takes(['Visible', 'Flag', 'Flagged']), 0.05] },
+    },
+    (subject, [events]) => walk(subject, events).every(({ after }) => S.is(EntryState)(after)),
   )
 
   it.prop(
     '∀e_RefusedEvent_=UnchangedState',
-    { of: { events: S.Array(LifecycleEvent) }, subject: moderateGuestbookEntry },
-    (subject, { events }) => walk(subject, events).every(refusalKeepsState),
+    {
+      of: [S.Array(LifecycleEvent)],
+      subject: moderateGuestbookEntry,
+      cover: {
+        refusesAnEvent: [(events) => tableMovesOf(events).length < events.length, 0.05],
+      },
+    },
+    (subject, [events]) => walk(subject, events).every(refusalKeepsState),
   )
 
   it.prop(
-    '∀e_HiddenEvent_⊥Move',
-    { of: { event: LifecycleEvent }, subject: moderateGuestbookEntry },
-    (subject, { event }) =>
-      Result.match(subject(new ModerateGuestbookEntry({ state: 'Hidden', event })), {
+    '∀p_MoveFromHidden_⊥Success',
+    {
+      of: [EntryState, LifecycleEvent],
+      subject: moderateGuestbookEntry,
+      cover: {
+        hidden: [(state) => state === 'Hidden', 0.05],
+        nonHidden: [(state) => state !== 'Hidden', 0.05],
+      },
+    },
+    (subject, [state, event]) =>
+      state !== 'Hidden' ||
+      Result.match(subject(new ModerateGuestbookEntry({ state, event })), {
         onSuccess: () => false,
         onFailure: (refused) => refused.state === 'Hidden' && refused.event === event,
       }),
@@ -94,8 +112,23 @@ describe('moderateGuestbookEntry — a visitor event moves an entry along R1, or
 
   it.prop(
     '∀p_LegalPair_≡HandWrittenTable',
-    { of: { state: EntryState, event: LifecycleEvent }, subject: moderateGuestbookEntry },
-    (subject, { state, event }) =>
+    {
+      of: [EntryState, LifecycleEvent],
+      subject: moderateGuestbookEntry,
+      cover: {
+        legalMove: [
+          (state, event) =>
+            (state === 'Visible' && event === 'Flag') ||
+            (state === 'Flagged' && (event === 'Vouch' || event === 'Flag')),
+          0.05,
+        ],
+        refusedMove: [
+          (state, event) => (state === 'Hidden' && event === 'Flag') || (state === 'Visible' && event === 'Vouch'),
+          0.05,
+        ],
+      },
+    },
+    (subject, [state, event]) =>
       Result.match(subject(new ModerateGuestbookEntry({ state, event })), {
         onSuccess: (moved) => moved.from === state && moved.to === targetOf(state, event),
         onFailure: () => targetOf(state, event) === undefined,
@@ -104,8 +137,23 @@ describe('moderateGuestbookEntry — a visitor event moves an entry along R1, or
 
   it.prop(
     '∀p_MoveActions_=Empty',
-    { of: { state: EntryState, event: LifecycleEvent }, subject: moderateGuestbookEntry },
-    (subject, { state, event }) =>
+    {
+      of: [EntryState, LifecycleEvent],
+      subject: moderateGuestbookEntry,
+      cover: {
+        move: [
+          (state, event) =>
+            (state === 'Visible' && event === 'Flag') ||
+            (state === 'Flagged' && (event === 'Vouch' || event === 'Flag')),
+          0.05,
+        ],
+        refusal: [
+          (state, event) => (state === 'Hidden' && event === 'Flag') || (state === 'Visible' && event === 'Vouch'),
+          0.05,
+        ],
+      },
+    },
+    (subject, [state, event]) =>
       Result.match(subject(new ModerateGuestbookEntry({ state, event })), {
         onSuccess: (moved) => moved.actions === 0,
         onFailure: () => true,
