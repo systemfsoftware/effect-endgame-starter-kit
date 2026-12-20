@@ -12,6 +12,10 @@
     "build": {
       "inputs": [
         "$TURBO_EXTENDS$"
+      ],
+      "dependsOn": [
+        "$TURBO_EXTENDS$",
+        "@endgame/web#build"
       ]
     },
     "typecheck": {
