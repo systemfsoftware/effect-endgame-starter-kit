@@ -66,7 +66,6 @@
         in {
           inherit sandbox pnpm-store;
           inherit (workspace) workspace-tarballs;
-          sandbox-proofs = pnpm-release-management.packages.${system}.sandbox-proofs;
           comment-checker = sandboxed;
           comment-checker-unwrapped = unwrapped;
           gritlint = gritlintPackage;

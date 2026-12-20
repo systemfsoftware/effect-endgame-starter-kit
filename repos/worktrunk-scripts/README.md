@@ -23,13 +23,13 @@ Install [Deno](https://deno.land/) and worktrunk, then point `.config/wt.toml` i
 [hooks]
 pre-start = "deno run --allow-read --allow-write --allow-run --allow-env ./scripts/pre-start.ts {{worktree_path}} {{primary_worktree_path}}"
 post-start = "deno run --allow-read --allow-write --allow-run --allow-env ./scripts/copy-codegraph.ts {{worktree_path}} {{primary_worktree_path}}"
-post-switch = "deno run --allow-run ./scripts/post-switch.ts {{worktree_path}}"
-pre-merge = "deno run --allow-read --allow-write --allow-run ./scripts/pre-merge.ts {{worktree_path}}"
+post-switch = "deno run --allow-run --allow-env ./scripts/post-switch.ts {{worktree_path}}"
+pre-merge = "deno run --allow-read --allow-write --allow-run --allow-env ./scripts/pre-merge.ts {{worktree_path}}"
 ```
 
 Each script takes the worktree path as its first argument. `pre-start.ts` and `copy-codegraph.ts` also take the primary worktree path as an optional second argument. When it is omitted, the script finds the primary repository from the shared git common directory.
 
-Every script declares its Deno permissions in its shebang and runs without `-A`. To check the scripts, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Every script declares its Deno permissions in its shebang and runs without `-A`. Hooks read the environment to strip `LD_*` and `DYLD_*` variables from child processes, so they work under scoped `--allow-run` even when the shell exports loader variables; every hook invocation must allow `--allow-env`. To check the scripts, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributing
 

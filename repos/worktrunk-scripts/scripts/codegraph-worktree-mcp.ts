@@ -1,4 +1,5 @@
 #!/usr/bin/env -S deno run --allow-read --allow-write --allow-run --allow-env
+import { type CommandRunner, createCommandRunner, stripLoaderEnv } from './lib/command.ts'
 
 function sanitizeInstance(name: string): string {
   let s = name.replace(/[^A-Za-z0-9_.-]/g, '-').replace(/--/g, '-')
@@ -6,13 +7,16 @@ function sanitizeInstance(name: string): string {
   return s || 'root'
 }
 
-async function commandExists(cmd: string): Promise<boolean> {
-  const c = new Deno.Command('which', { args: [cmd], stdout: 'null', stderr: 'null' })
-  const { code } = await c.output()
+async function commandExists(cmd: string, run: CommandRunner): Promise<boolean> {
+  const { code } = await run('which', { args: [cmd], stdout: 'null', stderr: 'null' })
   return code === 0
 }
 
-async function provisionMcp(worktreePath: string): Promise<void> {
+async function provisionMcp(
+  worktreePath: string,
+  home: string | undefined,
+  run: CommandRunner,
+): Promise<void> {
   try {
     await Deno.stat(worktreePath)
   } catch {
@@ -21,9 +25,9 @@ async function provisionMcp(worktreePath: string): Promise<void> {
   }
 
   let cg = ''
-  if (await commandExists('codegraph')) cg = 'codegraph'
-  else if (Deno.env.get('HOME')) {
-    const p = `${Deno.env.get('HOME')}/.local/bin/codegraph`
+  if (await commandExists('codegraph', run)) cg = 'codegraph'
+  else if (home) {
+    const p = `${home}/.local/bin/codegraph`
     try {
       await Deno.stat(p)
       cg = p
@@ -38,13 +42,12 @@ async function provisionMcp(worktreePath: string): Promise<void> {
 
   console.log(`codegraph-worktree-mcp: ensuring instance for ${worktreePath}`)
   {
-    const cmd = new Deno.Command(cg, {
+    const { code } = await run(cg, {
       args: [],
       cwd: worktreePath,
       stdout: 'null',
       stderr: 'null',
     })
-    const { code } = await cmd.output()
     if (code !== 0) {
       console.error('codegraph-worktree-mcp: instance install failed')
       Deno.exit(1)
@@ -53,9 +56,7 @@ async function provisionMcp(worktreePath: string): Promise<void> {
 
   const base = worktreePath.replace(/\/+$/, '').split('/').at(-1) ?? 'root'
   const instance = sanitizeInstance(base)
-  const socket = `${
-    Deno.env.get('HOME')
-  }/.local/share/containers/storage/volumes/codegraph-${instance}-data/_data/codegraph.sock`
+  const socket = `${home}/.local/share/containers/storage/volumes/codegraph-${instance}-data/_data/codegraph.sock`
   const mcpFile = `${worktreePath}/.mcp.json`
 
   let cfg: Record<string, unknown> = {}
@@ -85,5 +86,7 @@ async function provisionMcp(worktreePath: string): Promise<void> {
 
 if (import.meta.main) {
   const wt = Deno.args[0] ?? Deno.cwd()
-  await provisionMcp(wt)
+  const processEnv = Deno.env.toObject()
+  const run = createCommandRunner(stripLoaderEnv(processEnv))
+  await provisionMcp(wt, processEnv.HOME, run)
 }

@@ -43,12 +43,12 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   body.
   - Why: it costs no test run, fails when the state becomes constructable again,
     and passes for that reason only.
-- **SF-IMP-5** Never write or propose an integration, end-to-end, or microVM
-  test for an invariant a type can enforce; enforce it in types (`SF-IMP-1`).
-  Test at runtime only behaviour the compiler cannot prove (decoding external
-  data, peer responses, timing, or database and runtime behaviour). Run tests at
-  the lightest tier reaching that boundary and name the covered behaviour in any
-  test proposal.
+- **SF-IMP-5** Never write or propose an integration test (embedded,
+  local-runtime, container, or microVM) for an invariant a type or formal proof
+  can enforce; enforce it in types (`SF-IMP-1`). Test at runtime only behaviour
+  the compiler cannot prove (decoding external data, peer responses, timing, or
+  database and runtime behaviour). Run tests at the lightest runtime reaching
+  that boundary and name the covered behaviour in any test proposal.
   - Why: slow tests tie up shared hosts while proving less than a compile error.
 
 ## Tests
@@ -72,17 +72,22 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   test with a defective assertion (checking steps, configuration, or file
   layout; copying expected values from code; unable to fail; or covering removed
   behaviour); never rewrite, retitle, or replace it. Fix a test whose only fault
-  is how it reaches the code (an internal import or real clock). Deleting a
+  is how it reaches the code (an internal import, a real clock, or a boundary,
+  entrypoint or protocol that moved while the behaviour stayed). Deleting a
   worthless test is welcome and does not count as lost coverage. When a valid
   test fails, fix the code under test, not the test.
   - Why: reshaping a bad test keeps its cost and false confidence; weakening a
     good test hides defects.
 - **SF-TST-6** Keep unit tests deterministic and isolated: no child processes,
   real clocks, network calls, host ports, host file system, or shared state
-  across tests. Put I/O tests in adapter suites and run them where repo testing
-  rules specify.
-  - Why: tests that spawn processes or sleep stall the host and fail on timing
-    rather than code defects.
+  across tests. Put I/O tests in adapter suites, each exercising one adapter
+  through its port against its backing resource or a compatible engine, in the
+  isolation the adapter needs (an in-process engine, a container, or a virtual
+  machine), never the subject's own logic driven through real I/O, and run them
+  where repo testing rules specify.
+  - Why: I/O in unit tests fails on timing rather than code defects, and driving
+    the subject's logic through real I/O hides whether the logic or the adapter
+    broke.
 - **SF-TST-7** Treat a property-test timeout as a design failure. Fix its input
   schema, or delete the test if it encodes one specific scenario. Never raise
   its timeout, lower its run count, or narrow its generator.
@@ -96,10 +101,13 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   shell, a database, or a framework.
   - Why: decision logic coupled to side effects cannot be tested or replaced in
     isolation.
-- **SF-SHP-5** Fix the root cause of defects; restructure wrong underlying
-  designs. Never add unrequested aliases, fallbacks, or compatibility shims.
-  - Why: patching symptoms lets defects return, and each shim adds a second code
-    path to maintain.
+- **SF-SHP-5** Fix the root cause of defects and restructure wrong underlying
+  designs, never adding an unrequested second path to existing behaviour, such
+  as an alias, fallback, or coercion kept so old callers or formats keep
+  working, in whatever module it sits. Composing around an interface to add a
+  new concern is not such a path (`SF-SHP-10`).
+  - Why: patching symptoms lets defects return, and each second path is more
+    code to maintain.
 - **SF-SHP-7** Every line of code is a liability. Delete dead code, unify
   duplicate paths, or make invalid states unconstructable before adding code.
   When removing something, delete every definition, call site, and export in the
@@ -116,6 +124,20 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   TypeScript if it has none. Use shell scripts only as thin wrappers setting
   options and running one command.
   - Why: shell scripts lack type checking and tests, and fail silently.
+- **SF-SHP-10** Give each component one job: put a change that would make it
+  import or call a dependency or I/O boundary it does not already use in a
+  separate module (a shim, wrapper, or decorator) that uses only its public
+  interface and is wired at the composition root (`SF-SHP-1`); when the
+  capability belongs to another owned component, add it there, and wrap or fix
+  upstream a third-party one (`SF-SHP-8`). A tool offered to an agent may
+  combine steps into one call as a new component calling single-job parts, but
+  never takes an input that selects among operations sharing no step.
+  - Why: each concern grown inside a component widens every caller's contract
+    and imports, and its tests can no longer run without that concern.
+  - Wrong: a task runner gained a worktree option and a git dependency, so its
+    unit tests needed a git repository.
+  - Right: a worktree wrapper creates the worktree and calls the unchanged
+    runner.
 
 ## Secrets and public repositories
 
