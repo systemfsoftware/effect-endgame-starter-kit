@@ -72,17 +72,6 @@
       "outputs": [],
       "cache": true
     },
-    "//#test:scripts": {
-      "outputLogs": "errors-only",
-      "inputs": [
-        "scripts/**",
-        "stryker.shared.ts",
-        "flake.nix",
-        "flake.lock"
-      ],
-      "outputs": [],
-      "cache": true
-    },
     "//#format:check": {
       "outputLogs": "errors-only",
       "inputs": [
