@@ -1,10 +1,17 @@
 {
-  "extends": "@systemfsoftware/tsconfig/node",
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": [
+    "@systemfsoftware/tsconfig/node",
+    "@systemfsoftware/tsconfig/effect/entrypoint"
+  ],
   "compilerOptions": {
     "allowImportingTsExtensions": true,
-    "noEmit": true
+    "noEmit": true,
+    "tsBuildInfoFile": "node_modules/.cache/tsc/node.tsbuildinfo"
   },
   "include": [
+    "alchemy.run.ts",
+    "stacks/**/*.ts",
     "vite.config.ts",
     "vitest.config.ts",
     "stryker.config.ts",

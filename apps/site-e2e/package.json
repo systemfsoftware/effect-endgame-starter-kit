@@ -19,8 +19,8 @@
   "private": true,
   "scripts": {
     "journeys": "vitest run",
-    "lint": "f=${OXLINT_FORMAT:-${AGENT:+agent}}; effect-tsgo oxlint . --format=${f:-default}",
-    "typecheck": "tsc --noEmit --incremental"
+    "lint": "f=${OXLINT_FORMAT:-${AGENT:+agent}}; TSRS_LINT_RUN_EXTERNAL_CODE=1 effect-tsgo --tsrs-lint oxlint --threads 2 --type-aware --format=${f:-default} .",
+    "typecheck": "effect-tsgo tsrs -b --checkers 2"
   },
   "type": "module",
   "version": "0.0.0"

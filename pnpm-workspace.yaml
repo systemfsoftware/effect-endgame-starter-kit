@@ -65,8 +65,8 @@ overrides:
   "@effect/platform-node-shared": "catalog:"
   "@effect/sql-sqlite-do": "catalog:"
   "@effect/tsgo": "catalog:"
-  rolldown: 1.2.13
-  workerd: 1.20261005.1
+  rolldown: 1.5.1
+  workerd: 1.20261216.1
 packages:
   - apps/*
   - packages/*

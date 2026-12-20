@@ -8,10 +8,6 @@ const TOLERATE_A_ZERO_FILE_SET = '--no-error-on-unmatched-pattern'
 // source file lints under its nearest package config, with the runner pointed
 // at that package so config discovery and relative resolution behave exactly
 // like `pnpm -r lint` from a clean checkout.
-//
-// Root tooling configs (commitlint, this file) carry no package program: their
-// type gate is `tsc -p tsconfig.node.json`. dprint still formats them; the
-// staged type-aware run never sees them.
 const packageRootOf = (file) => {
   let dir = dirname(join(ROOT, file))
   while (dir.length >= ROOT.length) {
@@ -37,7 +33,7 @@ export default {
     }
     for (const [packageRoot, files] of byPackage) {
       commands.push(
-        `cd ${packageRoot} && effect-tsgo oxlint --fix ${TOLERATE_A_ZERO_FILE_SET} --type-aware --type-check --quiet ${
+        `cd ${packageRoot} && TSRS_LINT_RUN_EXTERNAL_CODE=1 effect-tsgo --tsrs-lint oxlint --threads 2 --type-aware --fix --quiet --format=stylish ${TOLERATE_A_ZERO_FILE_SET} ${
           files.join(' ')
         }`,
       )

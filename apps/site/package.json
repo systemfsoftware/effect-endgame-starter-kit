@@ -1,6 +1,9 @@
 {
   "author": "TODO <todo@example.com>",
   "description": "The one Worker: the starter's TanStack Start site",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "dependencies": {
     "@systemfsoftware/effect-cell-types": "12.2.7",
     "@systemfsoftware/xstate": "6.0.0-beta.65",
@@ -46,10 +49,10 @@
     "dev": "pnpm --filter @endgame/web build && alchemy dev",
     "generate": "tsr generate",
     "preview": "vite preview",
-    "lint": "f=${OXLINT_FORMAT:-${AGENT:+agent}}; effect-tsgo oxlint . --format=${f:-default}",
-    "mutation": "stryker run",
+    "lint": "f=${OXLINT_FORMAT:-${AGENT:+agent}}; TSRS_LINT_RUN_EXTERNAL_CODE=1 effect-tsgo --tsrs-lint oxlint --threads 2 --type-aware --format=${f:-default} .",
+    "mutation": "ALLOW_LOCAL_MUTATION=1 stryker run",
     "test": "vitest run",
-    "typecheck": "tsr generate && tsc --noEmit --incremental && tsc -p tsconfig.node.json --noEmit"
+    "typecheck": "tsr generate && effect-tsgo tsrs -b --checkers 2 && tstyche"
   },
   "type": "module",
   "version": "0.0.0"

@@ -80,3 +80,25 @@ export class GuestbookRowInvalid
     return `A guestbook row did not decode: ${this.detail}`
   }
 }
+
+const StoredEntryStateProbe = S.Union([
+  S.String,
+  S.Literal(''),
+  S.Literal('Visible'),
+  S.Literal('Flagged'),
+  S.Literal('Hidden'),
+  S.Literal('Visible '),
+  S.Literal('hidden'),
+])
+const decodeStoredEntryState = (state: string) => S.decodeResult(StoredEntryState)(state)
+
+if (import.meta.vitest !== void 0) {
+  const { isSuccess } = await import('effect/Result')
+  const { it } = await import('@systemfsoftware/vitest')
+
+  it.prop(
+    '∀state_StoredEntryStateDecode_≡EntryStateMembership',
+    { of: [StoredEntryStateProbe], subject: decodeStoredEntryState },
+    (decode, [state]) => isSuccess(decode(state)) === S.is(EntryState)(state),
+  )
+}

@@ -1,4 +1,5 @@
 import { describe, it } from '@systemfsoftware/vitest'
+import * as Equal from 'effect/Equal'
 import * as Result from 'effect/Result'
 import * as S from 'effect/Schema'
 
@@ -13,8 +14,6 @@ import {
 type Moderated = Result.Result<EntryMoved, IllegalTransition>
 type Moderate = (command: ModerateGuestbookEntry) => Moderated
 type Move = readonly [EntryState, LifecycleEvent, EntryState]
-
-const STATE_NAMES: ReadonlyArray<string> = ['Visible', 'Flagged', 'Hidden']
 
 const LEGAL_MOVES: ReadonlyArray<Move> = [
   ['Visible', 'Flag', 'Flagged'],
@@ -70,9 +69,6 @@ const tableMovesOf = (events: ReadonlyArray<LifecycleEvent>): ReadonlyArray<Move
 const takes = ([from, on, to]: Move) => (events: ReadonlyArray<LifecycleEvent>): boolean =>
   tableMovesOf(events).some(([state, event, target]) => state === from && event === on && target === to)
 
-const decodeCommand = (input: { readonly state: string; readonly event: LifecycleEvent }) =>
-  S.decodeResult(ModerateGuestbookEntry)(input)
-
 describe('moderateGuestbookEntry — a visitor event moves an entry along R1, or is refused', () => {
   it.prop(
     '∀e_ReachedState_∈EntryState',
@@ -127,12 +123,6 @@ describe('moderateGuestbookEntry — a visitor event moves an entry along R1, or
         flaggedFlag: [takes(['Flagged', 'Flag', 'Hidden']), 0.1],
       },
     },
-    (subject, [events]) => JSON.stringify(movesOf(walk(subject, events))) === JSON.stringify(tableMovesOf(events)),
-  )
-
-  it.prop(
-    '∀s_CommandStateDecode_≡ThreeNameMembership',
-    { of: { state: S.Union([EntryState, S.String]), event: LifecycleEvent }, subject: decodeCommand },
-    (decode, { state, event }) => Result.isSuccess(decode({ state, event })) === STATE_NAMES.includes(state),
+    (subject, [events]) => Equal.equals(movesOf(walk(subject, events)), tableMovesOf(events)),
   )
 })

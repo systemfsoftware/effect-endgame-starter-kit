@@ -15,12 +15,16 @@ const workerdPlugins = (main: string) =>
     : [
       cloudflare({
         viteEnvironment: { name: 'ssr' },
-        config: {
-          name: siteWorker.name,
-          main,
-          compatibility_date: siteWorker.compatibilityDate,
-          compatibility_flags: [...siteWorker.compatibilityFlags],
-        },
+        config: (loadedConfig) => ({
+          ...loadedConfig,
+          worker: {
+            ...loadedConfig.worker,
+            name: siteWorker.name,
+            entrypoint: main,
+            compatibilityDate: siteWorker.compatibilityDate,
+            compatibilityFlags: [...siteWorker.compatibilityFlags],
+          },
+        }),
       }),
     ]
 

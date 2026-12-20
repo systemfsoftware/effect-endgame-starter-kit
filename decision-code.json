@@ -1,0 +1,8 @@
+{
+  "kernels": [
+    {
+      "package": "@systemfsoftware/xstate",
+      "proof": "apps/site/src/features/guestbook/__tests__/moderate-guestbook-entry.workflow.property.test.ts"
+    }
+  ]
+}

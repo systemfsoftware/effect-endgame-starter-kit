@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/systemfsoftware/gritlint/fe886c5073e7a1d3327106fc05702053472325af/npm/gritlint/configuration_schema.json",
+  "packs": {
+    "cell-architecture": {},
+    "typecheck-build-mode": {}
+  },
+  "ignore": ["repos/**"]
+}
