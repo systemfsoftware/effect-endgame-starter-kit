@@ -1,11 +1,12 @@
-#!/usr/bin/env -S deno run --allow-run
-async function postSwitch(worktreePath: string): Promise<void> {
-  const cmd = new Deno.Command('git', {
+#!/usr/bin/env -S deno run --allow-run --allow-env
+import { type CommandRunner, createCommandRunner, stripLoaderEnv } from './lib/command.ts'
+
+async function postSwitch(worktreePath: string, run: CommandRunner): Promise<void> {
+  await run('git', {
     args: ['-C', worktreePath, 'config', '--unset', 'extensions.relativeWorktrees'],
     stdout: 'null',
     stderr: 'null',
   })
-  await cmd.output()
   console.log(`post-switch: done (${worktreePath})`)
 }
 
@@ -15,5 +16,6 @@ if (import.meta.main) {
     console.error('worktree_path required')
     Deno.exit(1)
   }
-  await postSwitch(p!)
+  const run = createCommandRunner(stripLoaderEnv(Deno.env.toObject()))
+  await postSwitch(p!, run)
 }
