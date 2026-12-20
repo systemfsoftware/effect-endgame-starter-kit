@@ -357,9 +357,6 @@ importers:
       '@cloudflare/workers-types':
         specifier: 'catalog:'
         version: 5.20261216.1
-      '@endgame/web':
-        specifier: workspace:*
-        version: link:../web
       '@rolldown/plugin-babel':
         specifier: 'catalog:'
         version: 0.3.2(@babel/core@8.1.8)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -374,10 +371,10 @@ importers:
         version: 23.3.0(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1))(supports-color@10.2.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
       '@systemfsoftware/stryker-js-typescript-checker':
         specifier: 10.0.4
-        version: 10.0.4(@opentelemetry/api@1.9.1)(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(rolldown@1.5.1)(supports-color@10.2.2)
+        version: 10.0.4(@opentelemetry/api@1.9.1)(@opentelemetry/sdk-metrics@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(rolldown@1.5.1)(supports-color@10.2.2)
       '@systemfsoftware/stryker-js-vitest-runner':
         specifier: 10.2.0
-        version: 10.2.0(@opentelemetry/api@1.9.1)(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(supports-color@10.2.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 10.2.0(@opentelemetry/api@1.9.1)(@opentelemetry/sdk-metrics@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(supports-color@10.2.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
       '@systemfsoftware/tsconfig':
         specifier: 2.3.2
         version: 2.3.2
@@ -4942,12 +4939,13 @@ snapshots:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/sdk-metrics': 2.12.0(@opentelemetry/api@1.10.0)
 
-  '@effect/opentelemetry@4.2.1(@opentelemetry/api@1.9.1)(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)':
+  '@effect/opentelemetry@4.2.1(@opentelemetry/api@1.9.1)(@opentelemetry/sdk-metrics@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)':
     dependencies:
       '@opentelemetry/semantic-conventions': 1.45.0
       effect: 4.2.1
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
+      '@opentelemetry/sdk-metrics': 2.12.0(@opentelemetry/api@1.10.0)
 
   '@effect/platform-node-shared@4.2.1(effect@4.2.1)':
     dependencies:
@@ -6549,9 +6547,9 @@ snapshots:
       '@systemfsoftware/stryker-js-plugin-interface': 21.0.0(effect@4.2.1)
       effect: 4.2.1
 
-  '@systemfsoftware/stryker-js-typescript-checker@10.0.4(@opentelemetry/api@1.9.1)(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(rolldown@1.5.1)(supports-color@10.2.2)':
+  '@systemfsoftware/stryker-js-typescript-checker@10.0.4(@opentelemetry/api@1.9.1)(@opentelemetry/sdk-metrics@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(rolldown@1.5.1)(supports-color@10.2.2)':
     dependencies:
-      '@effect/opentelemetry': 4.2.1(@opentelemetry/api@1.9.1)(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)
+      '@effect/opentelemetry': 4.2.1(@opentelemetry/api@1.9.1)(@opentelemetry/sdk-metrics@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)
       '@noble/hashes': 2.4.0
       '@opentelemetry/exporter-trace-otlp-http': 0.222.0(@opentelemetry/api@1.9.1)
       '@opentelemetry/sdk-node': 0.222.0(@opentelemetry/api@1.9.1)(supports-color@10.2.2)
@@ -6609,9 +6607,9 @@ snapshots:
       - effect
       - supports-color
 
-  '@systemfsoftware/stryker-js-vitest-runner@10.2.0(@opentelemetry/api@1.9.1)(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(supports-color@10.2.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@systemfsoftware/stryker-js-vitest-runner@10.2.0(@opentelemetry/api@1.9.1)(@opentelemetry/sdk-metrics@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(supports-color@10.2.2)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
-      '@effect/opentelemetry': 4.2.1(@opentelemetry/api@1.9.1)(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)
+      '@effect/opentelemetry': 4.2.1(@opentelemetry/api@1.9.1)(@opentelemetry/sdk-metrics@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)
       '@opentelemetry/exporter-trace-otlp-http': 0.222.0(@opentelemetry/api@1.9.1)
       '@opentelemetry/sdk-node': 0.222.0(@opentelemetry/api@1.9.1)(supports-color@10.2.2)
       '@opentelemetry/sdk-trace-base': 2.12.0(@opentelemetry/api@1.9.1)

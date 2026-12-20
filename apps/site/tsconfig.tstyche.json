@@ -6,12 +6,11 @@
   ],
   "compilerOptions": {
     "allowImportingTsExtensions": true,
-    "composite": true,
     "noEmit": true,
     "tsBuildInfoFile": "node_modules/.cache/tsc/tstyche.tsbuildinfo",
     "rootDir": ".",
-    "types": ["@cloudflare/workers-types", "node", "vite/client", "vitest/importMeta"]
+    "types": ["@cloudflare/workers-types", "node", "vite/client"]
   },
-  "include": ["test-types", "src"],
+  "include": ["test-types"],
   "references": [{ "path": "./tsconfig.app.json" }]
 }

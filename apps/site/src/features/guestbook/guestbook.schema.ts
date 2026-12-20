@@ -16,7 +16,8 @@ export type EntryId = S.Schema.Type<typeof EntryId>
 export const EntryState = S.Literals(['Visible', 'Flagged', 'Hidden'])
 export type EntryState = S.Schema.Type<typeof EntryState>
 
-export const StoredEntryState = S.String.pipe(S.decodeTo(EntryState, SchemaTransformation.passthroughSupertype()))
+const StoredEntryStateCodec = S.String.pipe(S.decodeTo(EntryState, SchemaTransformation.passthroughSupertype()))
+export const StoredEntryState = StoredEntryStateCodec
 
 export const StoredStateRow = S.Struct({ state: S.String })
 
@@ -81,24 +82,34 @@ export class GuestbookRowInvalid
   }
 }
 
-const StoredEntryStateProbe = S.Union([
-  S.String,
-  S.Literal(''),
-  S.Literal('Visible'),
-  S.Literal('Flagged'),
-  S.Literal('Hidden'),
-  S.Literal('Visible '),
-  S.Literal('hidden'),
-])
-const decodeStoredEntryState = (state: string) => S.decodeResult(StoredEntryState)(state)
-
 if (import.meta.vitest !== void 0) {
   const { isSuccess } = await import('effect/Result')
   const { it } = await import('@systemfsoftware/vitest')
+  const { ModerateGuestbookEntry } = await import('./moderate-guestbook-entry.workflow.ts')
+  const stateNames = ['Visible', 'Flagged', 'Hidden'] as const
+  const isEntryStateName = (state: string): boolean => stateNames.some((name) => name === state)
+  const StoredEntryStateProbe = S.Union([
+    S.String,
+    S.Literal(''),
+    S.Literal('Visible'),
+    S.Literal('Flagged'),
+    S.Literal('Hidden'),
+    S.Literal('Visible '),
+    S.Literal('hidden'),
+  ])
+  const decodeStoredEntryState = (state: string) => S.decodeResult(StoredEntryStateCodec)(state)
+  const decodeModerateCommand = (input: { readonly state: string; readonly event: LifecycleEvent }) =>
+    S.decodeResult(ModerateGuestbookEntry)(input)
 
   it.prop(
     '∀state_StoredEntryStateDecode_≡EntryStateMembership',
     { of: [StoredEntryStateProbe], subject: decodeStoredEntryState },
-    (decode, [state]) => isSuccess(decode(state)) === S.is(EntryState)(state),
+    (decode, [state]) => isSuccess(decode(state)) === isEntryStateName(state),
+  )
+
+  it.prop(
+    '∀s_CommandStateDecode_≡ThreeNameMembership',
+    { of: [StoredEntryStateProbe, LifecycleEvent], subject: decodeModerateCommand },
+    (decode, [state, event]) => isSuccess(decode({ state, event })) === isEntryStateName(state),
   )
 }

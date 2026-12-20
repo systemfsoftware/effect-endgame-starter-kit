@@ -10,14 +10,13 @@
     "tsBuildInfoFile": "node_modules/.cache/tsc/node.tsbuildinfo"
   },
   "include": [
-    "alchemy.run.ts",
     "stacks/**/*.ts",
     "vite.config.ts",
     "vitest.config.ts",
     "stryker.config.ts",
     "oxlint.config.ts",
-    "site-worker.ts",
     "vite-plugins.ts",
     "../../*.shared.ts"
-  ]
+  ],
+  "references": [{ "path": "./tsconfig.bindings.json" }]
 }

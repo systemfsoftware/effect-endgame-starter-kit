@@ -14,8 +14,9 @@
     "rootDir": "src",
     "jsx": "react-jsx",
     "customConditions": ["@systemfsoftware/source"],
-    "types": ["@cloudflare/workers-types", "vite/client", "vitest/importMeta"]
+    "types": ["@cloudflare/workers-types", "vite/client"]
   },
   "include": ["src"],
-  "exclude": ["src/**/__tests__/**", "src/**/*.test.ts", "src/**/*.spec.ts"]
+  "exclude": ["src/**/__tests__/**", "src/**/*.test.ts", "src/**/*.spec.ts"],
+  "references": [{ "path": "./tsconfig.bindings.json" }]
 }

@@ -3,6 +3,7 @@ import { dirname, join, relative } from 'node:path'
 
 const ROOT = process.cwd()
 const TOLERATE_A_ZERO_FILE_SET = '--no-error-on-unmatched-pattern'
+const SANDBOXED = join(ROOT, 'bin', 'sandboxed')
 
 // Each package owns its oxlint config, the way the monorepo does; a staged
 // source file lints under its nearest package config, with the runner pointed
@@ -33,7 +34,7 @@ export default {
     }
     for (const [packageRoot, files] of byPackage) {
       commands.push(
-        `cd ${packageRoot} && TSRS_LINT_RUN_EXTERNAL_CODE=1 effect-tsgo --tsrs-lint oxlint --threads 2 --type-aware --fix --quiet --format=stylish ${TOLERATE_A_ZERO_FILE_SET} ${
+        `cd ${packageRoot} && ${SANDBOXED} -- env TSRS_LINT_RUN_EXTERNAL_CODE=1 effect-tsgo --tsrs-lint oxlint --threads 2 --type-aware --fix --quiet --format=stylish ${TOLERATE_A_ZERO_FILE_SET} ${
           files.join(' ')
         }`,
       )

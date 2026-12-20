@@ -15,6 +15,6 @@
     "customConditions": ["@systemfsoftware/source"],
     "types": ["node", "vite/client"]
   },
-  "include": ["src/**/__tests__", "src/**/*.test.ts", "src/**/*.spec.ts"],
+  "include": ["src/**/__tests__", "src/**/*.test.ts", "src/**/*.spec.ts", "tests/**/*.test.ts"],
   "references": [{ "path": "./tsconfig.app.json" }]
 }
