@@ -19,6 +19,7 @@
     "@babel/core": "catalog:",
     "@cloudflare/vite-plugin": "catalog:",
     "@cloudflare/workers-types": "catalog:",
+    "@endgame/web": "workspace:*",
     "@rolldown/plugin-babel": "catalog:",
     "@systemfsoftware/oxlint-config-recommended": "10.0.2",
     "@systemfsoftware/stryker-ignorer-effect-schema-declarations": "0.3.3",
@@ -45,7 +46,7 @@
   "name": "@endgame/site",
   "private": true,
   "scripts": {
-    "build": "pnpm --filter @endgame/web build && tsr generate && vite build",
+    "build": "tsr generate && vite build",
     "dev": "pnpm --filter @endgame/web build && alchemy dev",
     "generate": "tsr generate",
     "preview": "vite preview",
