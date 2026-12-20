@@ -19,7 +19,7 @@
   },
   "license": "Apache-2.0",
   "name": "starter",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.9.0",
   "private": true,
   "scripts": {
     "attw": "sandbox -- turbo --concurrency=${TURBO_CONCURRENCY:-50%} attw",
