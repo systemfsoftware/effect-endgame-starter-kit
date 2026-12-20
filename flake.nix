@@ -28,7 +28,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, systemfsoftware, importPnpmLock }:
+  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, systemfsoftware }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = fn: nixpkgs.lib.genAttrs systems (system: fn nixpkgs.legacyPackages.${system});
@@ -61,10 +61,6 @@
         in {
           inherit sandbox pnpm-store;
           inherit (workspace) workspace-tarballs;
-          sandbox-proofs = (pkgs.callPackage "${pnpm-release-management}/nix/sandbox/proofs.nix" {
-            inherit pkgs sandbox;
-            inherit (importPnpmLock.legacyPackages.${system}) iplConfigHook;
-          }).sandbox-proofs;
           comment-checker = sandboxed;
           comment-checker-unwrapped = unwrapped;
         });
