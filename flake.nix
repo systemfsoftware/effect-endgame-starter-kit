@@ -9,26 +9,13 @@
   inputs = {
     # Follows the core input's nixpkgs.
     nixpkgs.follows = "systemfsoftware/nixpkgs";
-    comment-checker = {
-      url = "github:systemfsoftware/comment-checker";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    comment-checker.url = "github:systemfsoftware/comment-checker";
     dprint.url = "github:systemfsoftware/dprint";
-    pnpm-release-management = {
-      url = "github:systemfsoftware/pnpm-release-management/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.comment-checker.follows = "comment-checker";
-      inputs.importPnpmLock.follows = "importPnpmLock";
-    };
+    pnpm-release-management.url = "github:systemfsoftware/pnpm-release-management/main";
     systemfsoftware.url = "github:systemfsoftware/systemfsoftware/3ef6c21c36f19a539078b6817b495df3039cc163";
-    # The pnpm store is hashless: each package's lockfile integrity is its fetch hash, so a lockfile change needs no hash edit.
-    importPnpmLock = {
-      url = "github:Scrumplex/importPnpmLock.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, systemfsoftware, importPnpmLock }:
+  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, systemfsoftware }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = fn: nixpkgs.lib.genAttrs systems (system: fn nixpkgs.legacyPackages.${system});
@@ -44,11 +31,14 @@
             pname = "starter";
             src = pkgs.lib.fileset.toSource {
               root = ./.;
-              fileset = pkgs.lib.fileset.unions [
+              fileset = pkgs.lib.fileset.unions ([
+                ./package.json
                 ./pnpm-lock.yaml
                 ./pnpm-workspace.yaml
-                (pkgs.lib.fileset.fileFilter (file: file.name == "package.json") ./.)
-              ];
+                (pkgs.lib.fileset.fileFilter (file: file.name == "package.json") ./apps)
+              ] ++ pkgs.lib.optional (builtins.pathExists ./packages) (
+                pkgs.lib.fileset.fileFilter (file: file.name == "package.json") ./packages
+              ));
             };
           };
           sandbox = pkgs.callPackage "${pnpm-release-management}/nix/sandbox/default.nix" { };
