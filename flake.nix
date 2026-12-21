@@ -12,10 +12,11 @@
     comment-checker.url = "github:systemfsoftware/comment-checker";
     dprint.url = "github:systemfsoftware/dprint";
     pnpm-release-management.url = "github:systemfsoftware/pnpm-release-management/main";
-    systemfsoftware.url = "github:systemfsoftware/systemfsoftware/3ef6c21c36f19a539078b6817b495df3039cc163";
+    gritlint.url = "github:systemfsoftware/gritlint";
+    systemfsoftware.url = "github:systemfsoftware/systemfsoftware/30b9ea660791876f28d53e6735df000b57e834eb";
   };
 
-  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, systemfsoftware }:
+  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, gritlint, systemfsoftware }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = fn: nixpkgs.lib.genAttrs systems (system: fn nixpkgs.legacyPackages.${system});
@@ -41,18 +42,20 @@
               ));
             };
           };
-          sandbox = pkgs.callPackage "${pnpm-release-management}/nix/sandbox/default.nix" { };
+          sandbox = pnpm-release-management.packages.${system}.sandbox;
           workspace = pnpm-release-management.lib.mkPnpmWorkspacePackages {
             inherit pkgs;
             src = self;
             pname = "starter";
             pnpm = pkgs.pnpm_12;
           };
+          gritlintPackage = gritlint.packages.${system}.gritlint;
         in {
           inherit sandbox pnpm-store;
           inherit (workspace) workspace-tarballs;
           comment-checker = sandboxed;
           comment-checker-unwrapped = unwrapped;
+          gritlint = gritlintPackage;
         });
 
       devShells = forEachSystem (pkgs:
@@ -77,6 +80,7 @@
           packages = [
             dprint.packages.${pkgs.stdenv.hostPlatform.system}.default
             own.comment-checker
+            own.gritlint
             own.sandbox
             pnpm-release-management.packages.${pkgs.stdenv.hostPlatform.system}.release-tools
             pkgs.actionlint

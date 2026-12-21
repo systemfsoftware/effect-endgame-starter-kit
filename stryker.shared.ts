@@ -1,8 +1,8 @@
-import type { StrykerConfig } from '@systemfsoftware/stryker-js/config'
+import { defineConfig, type StrykerConfig } from '@systemfsoftware/stryker-js/config'
 
 export const WORKFLOW_FILES = '**/*.workflow.ts'
 
-export const packageStrykerConfig: StrykerConfig = {
+export const packageStrykerConfig: StrykerConfig = defineConfig({
   checkers: [{ plugin: '@systemfsoftware/stryker-js-typescript-checker' }],
   coverageAnalysis: 'perTest',
   disableBail: true,
@@ -20,4 +20,4 @@ export const packageStrykerConfig: StrykerConfig = {
     options: { configFile: 'vitest.config.ts', dir: '.', related: true },
   },
   thresholds: { break: 100, high: 100, low: 100 },
-}
+})

@@ -6,40 +6,36 @@
   "tasks": {
     "generate": {
       "inputs": [
-        "$TURBO_EXTENDS$",
-        "$TURBO_ROOT$/tsconfig.base.json"
+        "$TURBO_EXTENDS$"
       ]
     },
     "build": {
       "inputs": [
-        "$TURBO_EXTENDS$",
-        "$TURBO_ROOT$/tsconfig.base.json"
+        "$TURBO_EXTENDS$"
       ]
     },
     "typecheck": {
       "inputs": [
         "$TURBO_EXTENDS$",
-        "$TURBO_ROOT$/tsconfig.base.json",
+        "$TURBO_ROOT$/decision-code.json",
         "$TURBO_ROOT$/oxlint.shared.ts"
       ]
     },
     "lint": {
       "inputs": [
         "$TURBO_EXTENDS$",
-        "$TURBO_ROOT$/tsconfig.base.json",
+        "$TURBO_ROOT$/decision-code.json",
         "$TURBO_ROOT$/oxlint.shared.ts"
       ]
     },
     "test": {
       "inputs": [
-        "$TURBO_EXTENDS$",
-        "$TURBO_ROOT$/tsconfig.base.json"
+        "$TURBO_EXTENDS$"
       ]
     },
     "mutation": {
       "inputs": [
-        "$TURBO_EXTENDS$",
-        "$TURBO_ROOT$/tsconfig.base.json"
+        "$TURBO_EXTENDS$"
       ]
     }
   }
