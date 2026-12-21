@@ -91,6 +91,22 @@
       "outputLogs": "errors-only",
       "cache": false
     },
+    "//#lint:conventions": {
+      "outputLogs": "errors-only",
+      "inputs": [
+        "gritlint.json",
+        "bin/gritlint",
+        "**/tsconfig*.json",
+        "**/package.json",
+        "**/*.{ts,tsx,js,jsx,mjs,cjs}",
+        "!repos/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/coverage/**"
+      ],
+      "outputs": [],
+      "cache": true
+    },
     "test": {
       "inputs": [
         "$TURBO_DEFAULT$",
@@ -151,13 +167,18 @@
         "oxlint.config.ts",
         "tsconfig.json",
         "tsconfig.*.json",
+        "$TURBO_ROOT$/decision-code.json",
+        "$TURBO_ROOT$/oxlint.shared.ts",
+        "$TURBO_ROOT$/gritlint.json",
+        "$TURBO_ROOT$/bin/gritlint",
         "!**/*.md"
       ],
       "outputs": [],
       "dependsOn": [
         "^build",
         "build",
-        "generate"
+        "generate",
+        "//#lint:conventions"
       ],
       "env": [
         "NODE_ENV",

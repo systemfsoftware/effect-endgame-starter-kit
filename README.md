@@ -48,17 +48,20 @@ read (impure) ──► decode (pure) ──► decide (pure) ──► shape (p
 
 `starter` wires a modern, fast, and type-safe toolchain across the workspace:
 
-| Tool                      | Role & Configuration                                                                   |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| ⚡ **pnpm Workspaces**    | Strict workspace dependency management with catalog versioning (`pnpm-workspace.yaml`) |
-| 🏎️ **Turbo**               | High-performance task pipeline with cached builds, tests, and lint runs                |
-| 🛡️ **Effect 4**            | The standard functional effect system                                                  |
-| 🔍 **oxlint**             | Rust-based linter enforcing strict TypeScript rules and the house presets              |
-| 🎨 **dprint**             | Fast, deterministic code and markdown formatting (`dprint.json`)                       |
-| 🧪 **Vitest**             | Fast unit and integration test runner with TypeScript support                          |
-| 🔬 **Stryker**            | Mutation testing ensuring tests fail when bugs are introduced                          |
-| 🪝 **Husky & Commitlint** | Git hooks enforcing conventional commit standards                                      |
-| 🌳 **Worktrunk Scripts**  | Deno-powered git worktree lifecycle hooks for isolated agent work                      |
+| Tool                      | Role & Configuration                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| ⚡ **pnpm Workspaces**    | Strict workspace dependency management with catalog versioning (`pnpm-workspace.yaml`)  |
+| 🏎️ **Turbo**               | High-performance task pipeline with cached builds, tests, and lint runs                 |
+| 🛡️ **Effect 4**            | The standard functional effect system                                                   |
+| 🔍 **oxlint**             | Rust-based linter enforcing strict TypeScript rules and the house presets               |
+| 🧭 **tsrs & tsconfig**    | `effect-tsgo tsrs` typechecks project-reference `tsconfig.json` layouts                 |
+| 🔬 **tstyche**            | Compile-time type tests for closed guestbook contracts (`test-types/**/*.tst.ts`)       |
+| 🧹 **gritlint**           | Conventions checks for `cell-architecture` and `typecheck-build-mode` (`gritlint.json`) |
+| 🎨 **dprint**             | Fast, deterministic code and markdown formatting (`dprint.json`)                        |
+| 🧪 **Vitest**             | Fast unit and integration test runner with TypeScript support                           |
+| 🔬 **Stryker**            | Mutation testing ensuring tests fail when bugs are introduced                           |
+| 🪝 **Husky & Commitlint** | Git hooks enforcing conventional commit standards                                       |
+| 🌳 **Worktrunk Scripts**  | Deno-powered git worktree lifecycle hooks for isolated agent work                       |
 
 ---
 
@@ -103,7 +106,9 @@ pnpm bootstrap
 
 ```bash
 pnpm build
-pnpm check:ci
+pnpm typecheck
+pnpm lint
+pnpm test
 ```
 
 ### 4. Run It Locally
@@ -124,8 +129,9 @@ To remove it:
 5. `apps/site/src/api/site-rpc-server.ts`: drop the five `../features/guestbook/…` imports and the `GuestbookStoreLive` line; build the context from `SiteDatabaseLive` alone (the health check still probes D1); and delete the `guestbook` record, so the `toLayer` effect returns only `health`.
 6. `apps/site/alchemy.run.ts`: drop the `migrations` option from `Cloudflare.D1.Database('Database', …)`.
 7. `apps/site/package.json`: drop the `@systemfsoftware/xstate` dependency.
-8. Run `pnpm install --no-frozen-lockfile` from the shell you already have open. It rewrites `pnpm-lock.yaml` without its xstate entries; `--frozen-lockfile` (pnpm's default when `CI` is set) refuses that rewrite. The devshell builds its pnpm store from `pnpm-lock.yaml`, so it can't start again until the lockfile drops xstate.
-9. Delete this README's guestbook text, from "The site ships one example feature" through the D1 note below.
+8. Delete the `@systemfsoftware/xstate` kernel entry from `decision-code.json`.
+9. Run `pnpm install --no-frozen-lockfile` from the shell you already have open. It rewrites `pnpm-lock.yaml` without its xstate entries; `--frozen-lockfile` (pnpm's default when `CI` is set) refuses that rewrite. The devshell builds its pnpm store from `pnpm-lock.yaml`, so it can't start again until the lockfile drops xstate.
+10. Delete this README's guestbook text, from "The site ships one example feature" through the D1 note below.
 
 Removal leaves a deployed D1 as it is: the `guestbook_entries` table and its `0001_create_guestbook_entries.sql` and `0002_add_guestbook_entry_state.sql` rows in `__alchemy_migrations` stay; drop them from the D1 console in the Cloudflare dashboard with `DROP TABLE guestbook_entries; DELETE FROM __alchemy_migrations WHERE name IN ('0001_create_guestbook_entries.sql', '0002_add_guestbook_entry_state.sql');`.
 
@@ -202,17 +208,20 @@ All changes must satisfy local and continuous integration verification gates:
 # Format code and markdown
 pnpm format:check
 
-# Typecheck workspace packages
+# Typecheck workspace packages (tsrs project build, then tstyche type tests)
 pnpm typecheck
 
-# Run linter across packages
+# Run linter across packages (tsrs-lint, gritlint conventions and suppression checks)
 pnpm lint
+
+# Run the conventions gate directly
+pnpm lint:conventions
 
 # Run unit and integration tests
 pnpm test
-# Run every local gate (a superset of what CI runs)
-pnpm check:ci
 ```
+
+`pnpm check:ci` is the CI command and runs on the pushed head; local verification uses the gates above. Toolchain versions follow `@systemfsoftware/oxlint-config-recommended`'s peer contract so `@effect/tsgo`, `oxlint`, `oxlint-tsgolint`, and `typescript` stay aligned with the lint and typecheck stack.
 
 ---
 
@@ -235,7 +244,7 @@ Every configuration toggle provides a route for AI agents to downgrade verificat
 <details>
 <summary><strong>How does mutation testing work in this template?</strong></summary>
 
-Stryker introduces deliberate syntax and logic mutations into your code and runs your test suite against each mutant. If your tests still pass when code behavior changes, the mutant survives. Mutation is an on-demand script, `pnpm --filter @endgame/site mutation` (`stryker run`), never a CI job and never a gate in front of a deploy. The shared config (`stryker.shared.ts`) mutates only `**/*.workflow.ts` files in the package, runs the Vitest tests related to each mutant, and breaks the run below a 100% kill score.
+Stryker introduces deliberate syntax and logic mutations into your code and runs your test suite against each mutant. If your tests still pass when code behavior changes, the mutant survives. Mutation is an on-demand script, `pnpm --filter @endgame/site mutation` (`ALLOW_LOCAL_MUTATION=1 stryker run`), never a CI job and never a gate in front of a deploy. The shared config (`stryker.shared.ts`) mutates only `**/*.workflow.ts` files in the package, runs the Vitest tests related to each mutant, and breaks the run below a 100% kill score.
 
 </details>
 

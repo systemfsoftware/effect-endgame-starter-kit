@@ -19,7 +19,7 @@ export class CheckHealth extends S.Class<CheckHealth, { readonly brand: unique s
   static readonly [Workflow.InstrumentationBrand]: Record<never, never> = {}
 }
 
-class Healthy extends S.TaggedClass<Healthy, { readonly brand: unique symbol }>()('Healthy', {}) {
+export class Healthy extends S.TaggedClass<Healthy, { readonly brand: unique symbol }>()('Healthy', {}) {
   readonly [CheckHealthTypeId] = CheckHealthTypeId
 }
 

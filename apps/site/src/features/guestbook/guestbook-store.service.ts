@@ -25,4 +25,4 @@ export class GuestbookStore extends Context.Service<GuestbookStore, {
     from: EntryState,
     to: EntryState,
   ) => Effect.Effect<EntryState, TransitionConflict | GuestbookUnavailable>
-}>()('site/GuestbookStore') {}
+}>()('@endgame/site/features/guestbook/guestbook-store.service/GuestbookStore') {}
