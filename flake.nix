@@ -20,7 +20,11 @@
       inputs.comment-checker.follows = "comment-checker";
       inputs.importPnpmLock.follows = "importPnpmLock";
     };
-    systemfsoftware.url = "github:systemfsoftware/systemfsoftware/3ef6c21c36f19a539078b6817b495df3039cc163";
+    gritlint = {
+      url = "github:systemfsoftware/gritlint";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    systemfsoftware.url = "github:systemfsoftware/systemfsoftware/30b9ea660791876f28d53e6735df000b57e834eb";
     # The pnpm store is hashless: each package's lockfile integrity is its fetch hash, so a lockfile change needs no hash edit.
     importPnpmLock = {
       url = "github:Scrumplex/importPnpmLock.nix";
@@ -28,7 +32,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, systemfsoftware, importPnpmLock }:
+  outputs = { self, nixpkgs, dprint, comment-checker, pnpm-release-management, gritlint, systemfsoftware, importPnpmLock }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = fn: nixpkgs.lib.genAttrs systems (system: fn nixpkgs.legacyPackages.${system});
@@ -51,18 +55,20 @@
               ];
             };
           };
-          sandbox = pkgs.callPackage "${pnpm-release-management}/nix/sandbox/default.nix" { };
+          sandbox = pnpm-release-management.packages.${system}.sandbox;
           workspace = pnpm-release-management.lib.mkPnpmWorkspacePackages {
             inherit pkgs;
             src = self;
             pname = "starter";
             pnpm = pkgs.pnpm_12;
           };
+          gritlintPackage = gritlint.packages.${system}.gritlint;
         in {
           inherit sandbox pnpm-store;
           inherit (workspace) workspace-tarballs;
           comment-checker = sandboxed;
           comment-checker-unwrapped = unwrapped;
+          gritlint = gritlintPackage;
         });
 
       devShells = forEachSystem (pkgs:
@@ -87,6 +93,7 @@
           packages = [
             dprint.packages.${pkgs.stdenv.hostPlatform.system}.default
             own.comment-checker
+            own.gritlint
             own.sandbox
             pnpm-release-management.packages.${pkgs.stdenv.hostPlatform.system}.release-tools
             pkgs.actionlint

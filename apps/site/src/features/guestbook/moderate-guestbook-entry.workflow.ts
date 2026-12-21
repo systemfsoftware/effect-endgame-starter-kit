@@ -4,7 +4,14 @@ import * as Match from 'effect/Match'
 import * as Result from 'effect/Result'
 import * as S from 'effect/Schema'
 
-import { EntryState, LifecycleEvent, StoredEntryState } from './guestbook.schema.ts'
+import {
+  EntryNotFound,
+  EntryState,
+  LifecycleEvent,
+  StoredEntryState,
+  StoredStateInvalid,
+  TransitionConflict,
+} from './guestbook.schema.ts'
 
 const ModerateGuestbookEntryTypeId: unique symbol = Symbol.for('site/ModerateGuestbookEntry')
 
@@ -35,6 +42,9 @@ export class IllegalTransition
     return `An entry that is ${this.state} can't take ${this.event}.`
   }
 }
+
+export const ModerationRefusal = S.Union([IllegalTransition, StoredStateInvalid, TransitionConflict, EntryNotFound])
+export type ModerationRefusal = S.Schema.Type<typeof ModerationRefusal>
 
 const lifecycle = createMachine({
   initial: 'Visible',

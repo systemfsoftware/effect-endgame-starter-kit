@@ -4,10 +4,10 @@
     "@commitlint/config-conventional": "catalog:",
     "@commitlint/types": "catalog:",
     "@effect/tsgo": "catalog:",
-    "@systemfsoftware/oxlint-config-recommended": "^6.0.1",
-    "@systemfsoftware/oxlint-plugin-test-discipline": "^6.1.3",
-    "@systemfsoftware/stryker-js": "^22.0.0",
-    "@systemfsoftware/tsconfig": "^2.1.0",
+    "@systemfsoftware/oxlint-config-recommended": "10.0.2",
+    "@systemfsoftware/oxlint-plugin-test-discipline": "10.0.1",
+    "@systemfsoftware/stryker-js": "23.3.0",
+    "@systemfsoftware/tsconfig": "2.3.2",
     "@types/node": "catalog:",
     "effect": "catalog:",
     "vitest": "catalog:",
@@ -36,13 +36,14 @@
     "format:check": "dprint check",
     "gate:dist": "sandbox -- turbo --concurrency=${TURBO_CONCURRENCY:-100%} build",
     "gate:tasks": "sandbox -- turbo --concurrency=${TURBO_CONCURRENCY:-50%} --continue lint lint:suppressions typecheck typecheck:node test",
-    "lint": "sandbox --allow-host plugins.dprint.dev -- turbo --concurrency=${TURBO_CONCURRENCY:-50%} lint lint:suppressions",
+    "lint": "sandbox --allow-host plugins.dprint.dev -- turbo --concurrency=${TURBO_CONCURRENCY:-50%} lint lint:suppressions lint:conventions",
+    "lint:conventions": "./bin/gritlint check",
     "lint:suppressions": "git ls-files -z -- '*.ts' '*.tsx' '*.mts' '*.cts' '*.js' '*.jsx' '*.mjs' '*.cjs' ':(exclude)repos' | xargs -0 -r ./bin/sandboxed -- no-inline-suppression",
     "precommit": "pnpm exec lint-staged --no-revert --config .lintstagedrc.js",
     "prepare": "effect-tsgo patch --oxlint --no-typescript",
     "test": "sandbox -- turbo --concurrency=${TURBO_CONCURRENCY:-50%} test",
     "typecheck": "sandbox -- turbo --concurrency=${TURBO_CONCURRENCY:-50%} --continue typecheck typecheck:node",
-    "typecheck:node": "./bin/sandboxed -- tsc -p tsconfig.node.json --noEmit"
+    "typecheck:node": "./bin/sandboxed -- effect-tsgo tsrs --noEmit --checkers 2 -p tsconfig.node.json"
   },
   "type": "module"
 }

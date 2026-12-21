@@ -4,13 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "lint": "f=${OXLINT_FORMAT:-${AGENT:+agent}}; TSRS_LINT_RUN_EXTERNAL_CODE=1 effect-tsgo --tsrs-lint oxlint --threads 2 --type-aware --format=${f:-default} .",
+    "typecheck": "effect-tsgo tsrs -b --checkers 2"
   },
   "dependencies": {
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@systemfsoftware/oxlint-config-recommended": "10.0.2",
+    "@systemfsoftware/tsconfig": "2.3.2",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
     "vite": "catalog:"
   }
 }

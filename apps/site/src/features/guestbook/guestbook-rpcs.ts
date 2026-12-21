@@ -1,16 +1,7 @@
 import { Rpc, RpcGroup } from 'effect/rpc'
-import * as S from 'effect/Schema'
 
-import {
-  EntryNotFound,
-  EntryState,
-  GuestbookEntries,
-  GuestbookEntry,
-  ModerationRequest,
-  StoredStateInvalid,
-  TransitionConflict,
-} from './guestbook.schema'
-import { IllegalTransition } from './moderate-guestbook-entry.workflow'
+import { EntryState, GuestbookEntries, GuestbookEntry, ModerationRequest } from './guestbook.schema'
+import { ModerationRefusal } from './moderate-guestbook-entry.workflow'
 import { SignGuestbook, SignGuestbookRefusal } from './sign-guestbook.workflow'
 
 export const GuestbookRpcs = RpcGroup.make(
@@ -19,6 +10,6 @@ export const GuestbookRpcs = RpcGroup.make(
   Rpc.make('moderate', {
     payload: ModerationRequest,
     success: EntryState,
-    error: S.Union([IllegalTransition, StoredStateInvalid, TransitionConflict, EntryNotFound]),
+    error: ModerationRefusal,
   }),
 )

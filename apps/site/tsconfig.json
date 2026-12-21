@@ -1,20 +1,10 @@
 {
-  "extends": "../../tsconfig.base.json",
-  "compilerOptions": {
-    "jsx": "react-jsx",
-    "types": [
-      "@cloudflare/workers-types",
-      "node",
-      "vite/client"
-    ],
-    "customConditions": [
-      "@systemfsoftware/source"
-    ],
-    "allowImportingTsExtensions": true,
-    "noEmit": true
-  },
-  "include": [
-    "src",
-    "alchemy.run.ts"
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.test.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.tstyche.json" }
   ]
 }

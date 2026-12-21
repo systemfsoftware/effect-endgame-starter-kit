@@ -6,12 +6,18 @@ import * as Cloudflare from '@alchemy.run/cloudflare'
 import * as GitHub from '@alchemy.run/github'
 import * as Alchemy from 'alchemy'
 import * as Config from 'effect/Config'
+import * as ConfigProvider from 'effect/ConfigProvider'
 import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 import * as Redacted from 'effect/Redacted'
 
-const slug = process.env['GITHUB_REPOSITORY']
-if (slug === undefined || !/^[^/]+\/[^/]+$/.test(slug)) {
+const slug = Config.String('GITHUB_REPOSITORY').pipe(
+  Config.withDefault(''),
+  (config) => config.parse(ConfigProvider.fromEnv()),
+  Effect.orDie,
+  Effect.runSync,
+)
+if (!/^[^/]+\/[^/]+$/.test(slug)) {
   throw new Error(
     'GITHUB_REPOSITORY must be set to <owner>/<repo>: the credentials stack is named after it, so each repository keys its own alchemy state, and its secrets are written to that repository.',
   )

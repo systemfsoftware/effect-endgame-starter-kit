@@ -9,9 +9,13 @@ const healthy: Health = { status: 'ok' }
 
 const probeDatabase = Effect.flatMap(
   SiteDatabase,
-  (database) => Effect.tryPromise(() => database.prepare('SELECT 1').first()),
+  (database) =>
+    Effect.tryPromise({
+      try: () => database.prepare('SELECT 1').first(),
+      catch: () => DatabaseUnreachable.make({}),
+    }),
 ).pipe(
-  Effect.match({ onSuccess: () => new ProbeAnswered({}), onFailure: () => new ProbeUnanswered({}) }),
+  Effect.match({ onSuccess: () => ProbeAnswered.make({}), onFailure: () => ProbeUnanswered.make({}) }),
 )
 
 export const checkHealthCell = Sandwich.named('site.health')(() => Effect.map(probeDatabase, (probe) => ({ probe })))

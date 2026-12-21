@@ -2,10 +2,10 @@
   "author": "TODO <todo@example.com>",
   "description": "Seam-only journeys against the running site Worker",
   "devDependencies": {
-    "@systemfsoftware/effect-gherkin-spec": "^8.1.4",
-    "@systemfsoftware/oxlint-config-recommended": "^6.0.1",
-    "@systemfsoftware/tsconfig": "^2.1.0",
-    "@systemfsoftware/vitest": "^4.1.1",
+    "@systemfsoftware/effect-gherkin-spec": "8.4.6",
+    "@systemfsoftware/oxlint-config-recommended": "10.0.2",
+    "@systemfsoftware/tsconfig": "2.3.2",
+    "@systemfsoftware/vitest": "4.4.3",
     "@types/node": "catalog:",
     "effect": "catalog:",
     "oxlint": "catalog:",
@@ -19,8 +19,8 @@
   "private": true,
   "scripts": {
     "journeys": "vitest run",
-    "lint": "f=${OXLINT_FORMAT:-${AGENT:+agent}}; effect-tsgo oxlint . --format=${f:-default}",
-    "typecheck": "tsc --noEmit --incremental"
+    "lint": "f=${OXLINT_FORMAT:-${AGENT:+agent}}; TSRS_LINT_RUN_EXTERNAL_CODE=1 effect-tsgo --tsrs-lint oxlint --threads 2 --type-aware --format=${f:-default} .",
+    "typecheck": "effect-tsgo tsrs -b --checkers 2"
   },
   "type": "module",
   "version": "0.0.0"
