@@ -20,7 +20,7 @@ catalog:
   "@effect/platform-node": 4.2.1
   "@effect/platform-node-shared": 4.2.1
   "@effect/sql-sqlite-do": 4.2.1
-  "@effect/tsgo": 0.70.0
+  "@effect/tsgo": 0.78.0
   "@rolldown/plugin-babel": 0.3.2
   "@storybook/react-vite": 11.0.7
   "@tanstack/react-router": 1.171.0
@@ -35,8 +35,8 @@ catalog:
   babel-plugin-react-compiler: 1.0.0
   effect: 4.2.1
   lint-staged: 17.7.0
-  oxlint: 1.93.0
-  oxlint-tsgolint: 7.0.2007
+  oxlint: 1.98.0
+  oxlint-tsgolint: 7.1.2000
   playwright: 1.66.0
   react: 19.3.1
   react-dom: 19.3.1
