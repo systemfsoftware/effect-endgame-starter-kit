@@ -1,5 +1,5 @@
-#!/usr/bin/env -S deno run --allow-run --allow-env
-import { type CommandRunner, createCommandRunner, stripLoaderEnv } from './lib/command.ts'
+#!/usr/bin/env -S deno run --allow-run=git
+import { type CommandRunner, createCommandRunner } from './lib/command.ts'
 
 async function postSwitch(worktreePath: string, run: CommandRunner): Promise<void> {
   await run('git', {
@@ -16,6 +16,6 @@ if (import.meta.main) {
     console.error('worktree_path required')
     Deno.exit(1)
   }
-  const run = createCommandRunner(stripLoaderEnv(Deno.env.toObject()))
+  const run = createCommandRunner({})
   await postSwitch(p!, run)
 }

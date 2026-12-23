@@ -1,6 +1,6 @@
-#!/usr/bin/env -S deno run --allow-read --allow-run --allow-env
+#!/usr/bin/env -S deno run --allow-read --allow-run
 import { exists } from '@std/fs'
-import { type CommandRunner, createCommandRunner, stripLoaderEnv } from './lib/command.ts'
+import { type CommandRunner, createCommandRunner } from './lib/command.ts'
 
 type Runner = { lockfile: string; cmd: string; args: string[] }
 
@@ -64,6 +64,6 @@ if (import.meta.main) {
     console.error('usage: run-package-script.ts <worktree_path> <script> [--best-effort]')
     Deno.exit(1)
   }
-  const run = createCommandRunner(stripLoaderEnv(Deno.env.toObject()))
+  const run = createCommandRunner()
   Deno.exit(await runPackageScript(worktreePath, script, bestEffort, run))
 }
