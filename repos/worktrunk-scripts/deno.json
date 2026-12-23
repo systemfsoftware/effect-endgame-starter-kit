@@ -22,5 +22,5 @@
       "exclude": ["no-slow-types"]
     }
   },
-  "exclude": [".codegraph", ".git", "commitlint.config.ts"]
+  "exclude": [".git", "commitlint.config.ts"]
 }

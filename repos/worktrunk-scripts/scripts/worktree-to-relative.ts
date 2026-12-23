@@ -1,6 +1,6 @@
-#!/usr/bin/env -S deno run --allow-read --allow-write --allow-run --allow-env
+#!/usr/bin/env -S deno run --allow-read --allow-write --allow-run=git
 import { dirname, relative } from '@std/path'
-import { type CommandRunner, createCommandRunner, stripLoaderEnv } from './lib/command.ts'
+import { type CommandRunner, createCommandRunner } from './lib/command.ts'
 import { resolvePrimaryRepo } from './lib/git.ts'
 
 /**
@@ -51,6 +51,6 @@ async function worktreeToRelative(
 
 if (import.meta.main) {
   const p = Deno.args[0] ?? Deno.cwd()
-  const run = createCommandRunner(stripLoaderEnv(Deno.env.toObject()))
+  const run = createCommandRunner({})
   await worktreeToRelative(p, run)
 }

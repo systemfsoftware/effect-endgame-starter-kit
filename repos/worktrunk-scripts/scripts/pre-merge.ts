@@ -1,6 +1,6 @@
-#!/usr/bin/env -S deno run --allow-read --allow-write --allow-run --allow-env
+#!/usr/bin/env -S deno run --allow-read --allow-write --allow-run=git --allow-env=HOME,XDG_CONFIG_HOME
 import { join } from '@std/path'
-import { type CommandRunner, createCommandRunner, stripLoaderEnv } from './lib/command.ts'
+import { type CommandRunner, createCommandRunner, readEnv } from './lib/command.ts'
 import { isSymlink } from './lib/fs.ts'
 import { runGit } from './lib/git.ts'
 
@@ -31,6 +31,6 @@ if (import.meta.main) {
     console.error('worktree_path required')
     Deno.exit(1)
   }
-  const run = createCommandRunner(stripLoaderEnv(Deno.env.toObject()))
+  const run = createCommandRunner(readEnv(['HOME', 'XDG_CONFIG_HOME']))
   await preMerge(p, run)
 }
