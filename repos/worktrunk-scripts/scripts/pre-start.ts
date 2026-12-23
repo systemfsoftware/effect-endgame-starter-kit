@@ -1,6 +1,6 @@
-#!/usr/bin/env -S deno run --allow-read --allow-write --allow-run --allow-env
+#!/usr/bin/env -S deno run --allow-read --allow-write --allow-run=git
 import { dirname, relative } from '@std/path'
-import { createCommandRunner, stripLoaderEnv } from './lib/command.ts'
+import { createCommandRunner } from './lib/command.ts'
 import { resolvePrimaryRepo } from './lib/git.ts'
 
 async function convertMainRepoGitdirToRelative(
@@ -106,7 +106,7 @@ async function main(args: string[] = Deno.args): Promise<void> {
     console.error('worktree_path required')
     Deno.exit(1)
   }
-  const run = createCommandRunner(stripLoaderEnv(Deno.env.toObject()))
+  const run = createCommandRunner({})
   let primaryPath: string | null = args[1] ?? null
   if (!primaryPath) {
     try {
