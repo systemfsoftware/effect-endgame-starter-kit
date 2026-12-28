@@ -9,10 +9,10 @@ catalog:
   "@alchemy.run/cloudflare": 2.0.0-beta.88
   "@alchemy.run/github": 2.0.0-beta.88
   "@astrojs/cloudflare": 15.0.0
-  "@astrojs/react": 7.1.10
-  "@babel/core": 8.1.8
-  "@cloudflare/vite-plugin": 2.2.0
-  "@cloudflare/workers-types": 5.20261216.1
+  "@astrojs/react": 7.1.11
+  "@babel/core": 8.1.9
+  "@cloudflare/vite-plugin": 2.2.3
+  "@cloudflare/workers-types": 5.20261223.1
   "@commitlint/cli": 21.3.0
   "@commitlint/config-conventional": 21.3.0
   "@commitlint/types": 21.3.0
@@ -22,31 +22,31 @@ catalog:
   "@effect/sql-sqlite-do": 4.2.1
   "@effect/tsgo": 0.70.0
   "@rolldown/plugin-babel": 0.3.2
-  "@storybook/react-vite": 11.0.7
-  "@tanstack/react-router": 1.171.0
-  "@tanstack/react-start": 1.170.1
-  "@tanstack/router-cli": 1.168.2
+  "@storybook/react-vite": 11.1.0
+  "@tanstack/react-router": 1.172.1
+  "@tanstack/react-start": 1.170.3
+  "@tanstack/router-cli": 1.168.4
   "@types/node": ^26.6.12
   "@types/react": 19.3.4
   "@types/react-dom": 19.3.0
-  "@vitejs/plugin-react": 6.3.1
+  "@vitejs/plugin-react": 6.4.0
   alchemy: 2.0.0-beta.88
-  astro: 7.5.2
+  astro: 7.5.3
   babel-plugin-react-compiler: 1.0.0
   effect: 4.2.1
-  lint-staged: 17.7.0
+  lint-staged: 17.7.1
   oxlint: 1.93.0
   oxlint-tsgolint: 7.0.2007
-  playwright: 1.66.0
+  playwright: 1.66.1
   react: 19.3.1
   react-dom: 19.3.1
-  storybook: 11.0.7
+  storybook: 11.1.0
   tstyche: 8.0.0-rc.0
   turbo: 2.11.17
   typescript: 7.1.0-beta
-  vite: 8.4.4
+  vite: 8.4.6
   vitest: 5.1.2
-  wrangler: 4.176.0
+  wrangler: 4.177.0
 catalogMode: prefer
 ignoreScripts: true
 minimumReleaseAge: 4320
