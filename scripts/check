@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# check [--static]: the repository's one gate. With no option it runs format, lint, typecheck and tests over the
+# workspace; with --static it runs formatting and the affected checks using the pull request's BASE and HEAD.
+set -uo pipefail
+mode="${1:-}"
+if [ "$mode" = "" ]; then
+  exec pnpm exec turbo run format:check lint typecheck test
+fi
+if [ "$mode" != "--static" ]; then
+  echo "usage: scripts/check [--static]" >&2
+  exit 2
+fi
+export TURBO_SCM_BASE="${BASE:?BASE is the pull request base commit}" TURBO_SCM_HEAD="${HEAD:?HEAD is the pull request head commit}"
+exec pnpm exec turbo run format:check typecheck typecheck:node lint lint:suppressions --affected
