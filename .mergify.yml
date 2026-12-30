@@ -10,7 +10,9 @@ queue_rules:
           - approved-reviews-by = ryanleecode
       - 'commits[*].commit_message ~= (?ms)\A(?=.*^git-subtree-dir: \S+$)(?=.*^git-subtree-split: [0-9a-f]{40}$)'
       - -linear-history
-      - check-success = checks / check
+      - or: # a failed checks / static takes the pull request out; check-failure alone also matches a cancelled run
+          - -check-failure = checks / static
+          - check-cancelled = checks / static
     merge_conditions:
       - check-success = checks / check
 
@@ -28,6 +30,8 @@ queue_rules:
           or:
             - "added-files ~= ^(repos/alchemy|repos/constitution|repos/effect|repos/worktrunk-scripts)/"
             - "modified-files ~= ^(repos/alchemy|repos/constitution|repos/effect|repos/worktrunk-scripts)/"
-      - check-success = checks / check
+      - or: # a failed checks / static takes the pull request out; check-failure alone also matches a cancelled run
+          - -check-failure = checks / static
+          - check-cancelled = checks / static
     merge_conditions:
       - check-success = checks / check
