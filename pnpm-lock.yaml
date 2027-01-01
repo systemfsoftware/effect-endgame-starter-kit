@@ -243,8 +243,8 @@ catalogs:
       specifier: 2.11.17
       version: 2.11.17
     typescript:
-      specifier: 7.1.0-beta
-      version: 7.1.0-beta
+      specifier: 7.1.2
+      version: 7.1.2
     vite:
       specifier: 8.4.4
       version: 8.4.4
@@ -271,7 +271,7 @@ importers:
     devDependencies:
       '@commitlint/cli':
         specifier: 'catalog:'
-        version: 21.3.0(conventional-commits-parser@7.1.4)(typescript@7.1.0-beta)
+        version: 21.3.0(conventional-commits-parser@7.1.4)(typescript@7.1.2)
       '@commitlint/config-conventional':
         specifier: 'catalog:'
         version: 21.3.0
@@ -283,10 +283,10 @@ importers:
         version: 0.70.0
       '@systemfsoftware/oxlint-config-recommended':
         specifier: 10.0.2
-        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
+        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
       '@systemfsoftware/oxlint-plugin-test-discipline':
         specifier: 10.0.1
-        version: 10.0.1(effect@4.2.1)(typescript@7.1.0-beta)
+        version: 10.0.1(effect@4.2.1)(typescript@7.1.2)
       '@systemfsoftware/stryker-js':
         specifier: 23.3.0
         version: 23.3.0(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.10.0))(supports-color@10.2.2)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
@@ -313,7 +313,7 @@ importers:
         version: 2.11.17
       typescript:
         specifier: 'catalog:'
-        version: 7.1.0-beta
+        version: 7.1.2
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -344,7 +344,7 @@ importers:
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: 'catalog:'
-        version: 2.0.0-beta.88(@cloudflare/workers-types@5.20261216.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)(typescript@7.1.0-beta)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 2.0.0-beta.88(@cloudflare/workers-types@5.20261216.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@alchemy.run/github':
         specifier: 'catalog:'
         version: 2.0.0-beta.88(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)
@@ -362,7 +362,7 @@ importers:
         version: 0.3.2(@babel/core@8.1.8)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@systemfsoftware/oxlint-config-recommended':
         specifier: 10.0.2
-        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
+        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
       '@systemfsoftware/stryker-ignorer-effect-schema-declarations':
         specifier: 0.3.3
         version: 0.3.3(rolldown@1.5.1)
@@ -407,10 +407,10 @@ importers:
         version: 1.93.0(oxlint-tsgolint@7.0.2007)
       tstyche:
         specifier: 'catalog:'
-        version: 8.0.0-rc.0(typescript@7.1.0-beta)
+        version: 8.0.0-rc.0(typescript@7.1.2)
       typescript:
         specifier: 'catalog:'
-        version: 7.1.0-beta
+        version: 7.1.2
       vite:
         specifier: 'catalog:'
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -428,7 +428,7 @@ importers:
         version: 8.4.6(@systemfsoftware/vitest@4.4.3(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.10.0))(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))))(effect@4.2.1)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
       '@systemfsoftware/oxlint-config-recommended':
         specifier: 10.0.2
-        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
+        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
       '@systemfsoftware/tsconfig':
         specifier: 2.3.2
         version: 2.3.2
@@ -449,7 +449,7 @@ importers:
         version: 1.66.0
       typescript:
         specifier: 'catalog:'
-        version: 7.1.0-beta
+        version: 7.1.2
       vite:
         specifier: 'catalog:'
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -468,7 +468,7 @@ importers:
     devDependencies:
       '@systemfsoftware/oxlint-config-recommended':
         specifier: 10.0.2
-        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
+        version: 10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
       '@systemfsoftware/tsconfig':
         specifier: 2.3.2
         version: 2.3.2
@@ -483,7 +483,7 @@ importers:
         version: 1.93.0(oxlint-tsgolint@7.0.2007)
       typescript:
         specifier: 'catalog:'
-        version: 7.1.0-beta
+        version: 7.1.2
       vite:
         specifier: 'catalog:'
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -2777,248 +2777,128 @@ packages:
   '@types/yargs@17.0.24':
     resolution: {integrity: sha512-6i0aC7jV6QzQB8ne1joVZ0eSFIstHsCrobmOtghM11yGlH0j43FKL2UhWdELkyps0zuf7qVTUVCCR+tgSlyLLw==}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
-    resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [aix]
 
-  '@typescript/typescript-aix-ppc64@7.1.0-beta':
-    resolution: {integrity: sha512-DXDG+jIWxBHGdoO70tcHON33rCnSzsEZj9P13oyf/r/KEGIo6awsdSNVNjAw0uMwEpqRu75IrgCcW58YcVkZHg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [aix]
-
-  '@typescript/typescript-android-arm64@7.1.0-beta':
-    resolution: {integrity: sha512-UZx6PxoQavuvaVTrSf3aw0Oy/J/uJpRylipA0kzc038jMvZXh0UtE8vnQp20FqtdgD5bhXZ0aJrRJyoTSUO58Q==}
+  '@typescript/typescript-android-arm64@7.1.2':
+    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [android]
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
-    resolution: {integrity: sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==}
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-arm64@7.1.0-beta':
-    resolution: {integrity: sha512-q7mxblcyX0E7hXsY4k+Q6KWKK5mGmfVq+BDesdTgRVgjodk27aIxER77Zyj9+TgSTlCje8F7+JM6f6hl2BuNdw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@typescript/typescript-darwin-x64@7.0.2':
-    resolution: {integrity: sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==}
+  '@typescript/typescript-darwin-x64@7.1.2':
+    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.1.0-beta':
-    resolution: {integrity: sha512-D5EYqG5Wm/guw9+0j8+Mn1Jbr/gfS/VtFTuoH8PJtFbcqeDaQGMulc7SW8q51QG6Y3wGOGX3nbsTOw6fIKWWAA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@typescript/typescript-freebsd-arm64@7.0.2':
-    resolution: {integrity: sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==}
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [freebsd]
 
-  '@typescript/typescript-freebsd-arm64@7.1.0-beta':
-    resolution: {integrity: sha512-9A0XX0tcnH9qPdolSKKzSjTb93dlB0UEcAJbHYEsrFX2fkFNSum9+dvkQQJ9vLc+7vxHetDPujq9Qe6wx+Xhow==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [freebsd]
-
-  '@typescript/typescript-freebsd-x64@7.0.2':
-    resolution: {integrity: sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==}
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [freebsd]
 
-  '@typescript/typescript-freebsd-x64@7.1.0-beta':
-    resolution: {integrity: sha512-EDf/dBHfY0TxX3NmUTek0hbffeyZlh3+ls6WQW3ICB8vYxwYLFnzg7wkgEUvl9eRlpiJ/nmc2S8arPMzINJ7rg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [freebsd]
-
-  '@typescript/typescript-linux-arm64@7.0.2':
-    resolution: {integrity: sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==}
+  '@typescript/typescript-linux-arm64@7.1.2':
+    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm64@7.1.0-beta':
-    resolution: {integrity: sha512-hNqQBgQ5b5oGqN76QqbAU6CwYhJZ6iOcWc2kPTUs2OentgpxZktETziH6KIyRFJPaiBncognwn2ZLu3DNhHiWw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [linux]
-
-  '@typescript/typescript-linux-arm@7.0.2':
-    resolution: {integrity: sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==}
+  '@typescript/typescript-linux-arm@7.1.2':
+    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.1.0-beta':
-    resolution: {integrity: sha512-AvN9HmzOQh46G4312ooSgMHhbB7DtnLwg8D9mo324X49B7weMwtJrBG1MxT9IyI8kzDd7YRtW+1hWGun7WG7Qw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm]
-    os: [linux]
-
-  '@typescript/typescript-linux-loong64@7.0.2':
-    resolution: {integrity: sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==}
+  '@typescript/typescript-linux-loong64@7.1.2':
+    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
     engines: {node: '>=16.20.0'}
     cpu: [loong64]
     os: [linux]
 
-  '@typescript/typescript-linux-loong64@7.1.0-beta':
-    resolution: {integrity: sha512-xbUustlBrFflt2pNEyG5ye+d4WGPc/rfr2xK29MXeobPSw297JqwuKRrvbKM5o3fE/eUM/c+urVm6jQ3IaMVTw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [loong64]
-    os: [linux]
-
-  '@typescript/typescript-linux-mips64el@7.0.2':
-    resolution: {integrity: sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==}
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
     engines: {node: '>=16.20.0'}
     cpu: [mips64el]
     os: [linux]
 
-  '@typescript/typescript-linux-mips64el@7.1.0-beta':
-    resolution: {integrity: sha512-fS4/G7/0bXZ3NSq3nBMAXyg65I3tO4S7j08VNQ2g1aNC/qq79gE7Qne1BNjVsjMFfHBVBFjQYoTQCjmVU2iFlg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [mips64el]
-    os: [linux]
-
-  '@typescript/typescript-linux-ppc64@7.0.2':
-    resolution: {integrity: sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==}
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [linux]
 
-  '@typescript/typescript-linux-ppc64@7.1.0-beta':
-    resolution: {integrity: sha512-0upCCxYPX8X6gOwkvfv+Ee7/ufyy7k97mTrGE0e5BxLlnUEa+w+rtgnv2dsKcxFdwdeZYVlZKCqgN/xCBV08+A==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [linux]
-
-  '@typescript/typescript-linux-riscv64@7.0.2':
-    resolution: {integrity: sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==}
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
     engines: {node: '>=16.20.0'}
     cpu: [riscv64]
     os: [linux]
 
-  '@typescript/typescript-linux-riscv64@7.1.0-beta':
-    resolution: {integrity: sha512-0jKU9YRgOPRgiy5V/UWv37kB53PaTpIbwGCbbOMUPPAkrjVRNOIAJaz7Wa7s3H7mdDebX1LopUEPEJR+7Xa7zg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [riscv64]
-    os: [linux]
-
-  '@typescript/typescript-linux-s390x@7.0.2':
-    resolution: {integrity: sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==}
+  '@typescript/typescript-linux-s390x@7.1.2':
+    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
     engines: {node: '>=16.20.0'}
     cpu: [s390x]
     os: [linux]
 
-  '@typescript/typescript-linux-s390x@7.1.0-beta':
-    resolution: {integrity: sha512-j+d04s2kxaPQh6DLPb01sknAQfzsrdSZy15jBRHyLEZoaaQ19dVjbFRlkNVvYwUG7ZdP8+y5b/7RmPxdtHUKdQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [s390x]
-    os: [linux]
-
-  '@typescript/typescript-linux-x64@7.0.2':
-    resolution: {integrity: sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==}
+  '@typescript/typescript-linux-x64@7.1.2':
+    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.1.0-beta':
-    resolution: {integrity: sha512-kcD51ihf+pnI5KT4uQQYG04OpwznaZYBlIQhDhl8fflFd27NktxXsUeguxZyvUMyWfum7IF2bBS6Jv7ox0AgFQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [linux]
-
-  '@typescript/typescript-netbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==}
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [netbsd]
 
-  '@typescript/typescript-netbsd-arm64@7.1.0-beta':
-    resolution: {integrity: sha512-8W85YyoGK+rgGoSU9jJQUpELbrKcZcbdJk2jPNQ6UKDKI7ryPlPFTrV2jCE5RQuv4Tt96hMDTc33s4YfRrLFBA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [netbsd]
-
-  '@typescript/typescript-netbsd-x64@7.0.2':
-    resolution: {integrity: sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+T/FyA==}
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [netbsd]
 
-  '@typescript/typescript-netbsd-x64@7.1.0-beta':
-    resolution: {integrity: sha512-iGsTE0ve2PG0AcyZinwAR0LnGEZhu/y4dceS0hZsYCaKdYETvQtvtlNWlmYKempsBr6C7Il7dMXHVk+VFm9u0g==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [netbsd]
-
-  '@typescript/typescript-openbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-APT8+ClYnuYm1u9+kgGXoMj2VzWzcymwh2gNSQVySHfkRDGOTVkoWLjCmOQSaO+PoqQ57B0flRp9SA+7GnnkzQ==}
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [openbsd]
 
-  '@typescript/typescript-openbsd-arm64@7.1.0-beta':
-    resolution: {integrity: sha512-Z2FERdHB9fAKI+KGqdWn04O7uNlnB+VYiEm6INE1aZuzzLNd3KBqQ6IpKUJF2ny4GigGU6nVu75XD9tAUODPng==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [openbsd]
-
-  '@typescript/typescript-openbsd-x64@7.0.2':
-    resolution: {integrity: sha512-yX7s+Q0Dln0Dt9tEzZsAjXXR/+ytBM7AlglaqyeMPxQszJ1JhlJdZ6jLA+IzldHtflX81em7lDao1xXu+aRRkg==}
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [openbsd]
 
-  '@typescript/typescript-openbsd-x64@7.1.0-beta':
-    resolution: {integrity: sha512-NVG3qeyCq/rJEOhaRjR3LsWgjrjo5vJW25omVLeHAVnpKIG4pE4cenwwKGR06DiJ1s0QTOymcJeKXMEpsiNBVg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [openbsd]
-
-  '@typescript/typescript-sunos-x64@7.0.2':
-    resolution: {integrity: sha512-dLJDGaLZ1D4HPQn62u1n8mBDkJREwMsAkCdkwd4Ieqw+x3TUyTsqY0YiBCtE6H6OzzgGk3iuZ3vFWRS+E8/d1g==}
+  '@typescript/typescript-sunos-x64@7.1.2':
+    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [sunos]
 
-  '@typescript/typescript-sunos-x64@7.1.0-beta':
-    resolution: {integrity: sha512-ovAdoWXEn2B5/fyWG69pLU3FWmQwPWOjQV5TFbcxtpnOv+R3g8ySGHl1NYRq7Lb/GYdFDvaGcZ+SiU7iKuiMsA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [sunos]
-
-  '@typescript/typescript-win32-arm64@7.0.2':
-    resolution: {integrity: sha512-Gyl1Vy6OsWesLzmq+EP0Fb7b4Nid5232AvcA2SFcdYreldpNtYFFofPjnt62y9hQy7VTaZp65ICJjuAQRaVcIQ==}
+  '@typescript/typescript-win32-arm64@7.1.2':
+    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-arm64@7.1.0-beta':
-    resolution: {integrity: sha512-lJbo71IEOfL7ZZIZnArRaOLqjn9BAfoSzyUQn0aSjfSpDZL4ru0afUsdBfo6PQEjD6ssdmi0n/RwaPADX6bsvQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@typescript/typescript-win32-x64@7.0.2':
-    resolution: {integrity: sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [win32]
-
-  '@typescript/typescript-win32-x64@7.1.0-beta':
-    resolution: {integrity: sha512-UKcHvbybY2tDTvFW2b1vwiAvDlIRooo69lh8CXWVhOQejcvpM5+IgbiFW9EIwR5Wi5X/v+BdN7gdWbigBuJ3rw==}
+  '@typescript/typescript-win32-x64@7.1.2':
+    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -4122,13 +4002,8 @@ packages:
     resolution: {integrity: sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==}
     engines: {node: '>=16'}
 
-  typescript@7.0.2:
-    resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
-    engines: {node: '>=16.20.0'}
-    hasBin: true
-
-  typescript@7.1.0-beta:
-    resolution: {integrity: sha512-cjWjZAJDsmZzsNC5GwHNlW0YPM65jZa5oR0KyQcYX3KSVIfTvtBq//vewISyatKk4OLi5grZjHhIVE9fdrw1UQ==}
+  typescript@7.1.2:
+    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -4432,13 +4307,13 @@ snapshots:
       alchemy: 2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3)
       effect: 4.2.1
 
-  '@alchemy.run/cloudflare-runtime@2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(effect@4.2.1)(rolldown@1.5.1)(typescript@7.1.0-beta)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare-runtime@2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(effect@4.2.1)(rolldown@1.5.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@alchemy.run/node-utils': 2.0.0-beta.88(effect@4.2.1)
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261216.1)
       '@distilled.cloud/cloudflare': 1.0.0-rc.23(effect@4.2.1)
       '@puppeteer/browsers': 3.2.6(yauzl@3.4.0)
-      capnp-es: 0.0.17(typescript@7.1.0-beta)
+      capnp-es: 0.0.17(typescript@7.1.2)
       effect: 4.2.1
       magic-string: 0.30.21
       mime: 4.1.2
@@ -4455,10 +4330,10 @@ snapshots:
       - proxy-agent
       - typescript
 
-  '@alchemy.run/cloudflare@2.0.0-beta.88(@cloudflare/workers-types@5.20261216.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)(typescript@7.1.0-beta)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare@2.0.0-beta.88(@cloudflare/workers-types@5.20261216.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@alchemy.run/acme': 2.0.0-beta.88(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)
-      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(effect@4.2.1)(rolldown@1.5.1)(typescript@7.1.0-beta)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/node@26.6.12)(effect@4.2.1)(rolldown@1.5.1)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@alchemy.run/docker': 2.0.0-beta.88(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)
       '@alchemy.run/sql': 2.0.0-beta.88(alchemy@2.0.0-beta.88(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.3.1(@opentelemetry/api@1.9.1)))(@types/react@19.3.4)(effect@4.2.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(ws@8.23.3))(effect@4.2.1)
       '@cloudflare/workers-types': 5.20261216.1
@@ -4768,12 +4643,12 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
-  '@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@7.1.0-beta)':
+  '@commitlint/cli@21.3.0(conventional-commits-parser@7.1.4)(typescript@7.1.2)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/format': 21.3.0
       '@commitlint/lint': 21.3.0
-      '@commitlint/load': 21.3.0(typescript@7.1.0-beta)
+      '@commitlint/load': 21.3.0(typescript@7.1.2)
       '@commitlint/read': 21.3.0(conventional-commits-parser@7.1.4)
       '@commitlint/types': 21.3.0
       tinyexec: 1.3.1
@@ -4817,13 +4692,13 @@ snapshots:
       '@commitlint/rules': 21.3.0
       '@commitlint/types': 21.3.0
 
-  '@commitlint/load@21.3.0(typescript@7.1.0-beta)':
+  '@commitlint/load@21.3.0(typescript@7.1.2)':
     dependencies:
       '@commitlint/config-validator': 21.3.0
       '@commitlint/execute-rule': 21.0.1
       '@commitlint/resolve-extends': 21.3.0
       '@commitlint/types': 21.3.0
-      cosmiconfig: 9.0.2(typescript@7.1.0-beta)
+      cosmiconfig: 9.0.2(typescript@7.1.2)
       es-toolkit: 1.53.2
       is-plain-obj: 4.1.0
       jiti: 2.7.0
@@ -6395,59 +6270,59 @@ snapshots:
       effect: 4.2.1
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
-  '@systemfsoftware/oxlint-config-cell-architecture@7.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-config-cell-architecture@7.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)':
     dependencies:
-      '@systemfsoftware/oxlint-config-rule-authoring': 3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-plugin-cell-architecture': 7.1.5(effect@4.2.1)(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-plugin-effect-platform': 3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.0-beta)
+      '@systemfsoftware/oxlint-config-rule-authoring': 3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
+      '@systemfsoftware/oxlint-plugin-cell-architecture': 7.1.5(effect@4.2.1)(typescript@7.1.2)
+      '@systemfsoftware/oxlint-plugin-effect-platform': 3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.2)
       effect: 4.2.1
       oxlint: 1.93.0(oxlint-tsgolint@7.0.2007)
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
     transitivePeerDependencies:
       - oxlint-tsgolint
       - vite-plus
 
-  '@systemfsoftware/oxlint-config-dmmf@6.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-config-dmmf@6.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)':
     dependencies:
-      '@systemfsoftware/oxlint-config-rule-authoring': 3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-plugin-dmmf-workflow': 8.1.4(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-plugin-effect-platform': 3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-plugin-effect-schema': 6.2.1(effect@4.2.1)(typescript@7.1.0-beta)
+      '@systemfsoftware/oxlint-config-rule-authoring': 3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
+      '@systemfsoftware/oxlint-plugin-dmmf-workflow': 8.1.4(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.2)
+      '@systemfsoftware/oxlint-plugin-effect-platform': 3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.2)
+      '@systemfsoftware/oxlint-plugin-effect-schema': 6.2.1(effect@4.2.1)(typescript@7.1.2)
       effect: 4.2.1
       oxlint: 1.93.0(oxlint-tsgolint@7.0.2007)
       oxlint-tsgolint: 7.0.2007
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
     transitivePeerDependencies:
       - vite-plus
 
-  '@systemfsoftware/oxlint-config-recommended@10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-config-recommended@10.0.2(@effect/tsgo@0.70.0)(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)':
     dependencies:
       '@effect/tsgo': 0.70.0
-      '@systemfsoftware/oxlint-config-cell-architecture': 7.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-config-dmmf': 6.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-config-rule-authoring': 3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-plugin-effect-platform': 3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.0-beta)
-      '@systemfsoftware/oxlint-plugin-test-discipline': 10.0.1(effect@4.2.1)(typescript@7.1.0-beta)
+      '@systemfsoftware/oxlint-config-cell-architecture': 7.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
+      '@systemfsoftware/oxlint-config-dmmf': 6.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
+      '@systemfsoftware/oxlint-config-rule-authoring': 3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)
+      '@systemfsoftware/oxlint-plugin-effect-platform': 3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.2)
+      '@systemfsoftware/oxlint-plugin-test-discipline': 10.0.1(effect@4.2.1)(typescript@7.1.2)
       effect: 4.2.1
       oxlint: 1.93.0(oxlint-tsgolint@7.0.2007)
       oxlint-tsgolint: 7.0.2007
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
     transitivePeerDependencies:
       - vite-plus
 
-  '@systemfsoftware/oxlint-config-rule-authoring@3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-config-rule-authoring@3.0.6(oxlint@1.93.0(oxlint-tsgolint@7.0.2007))(typescript@7.1.2)':
     dependencies:
       oxlint: 1.93.0(oxlint-tsgolint@7.0.2007)
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
 
-  '@systemfsoftware/oxlint-plugin-cell-architecture@7.1.5(effect@4.2.1)(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-plugin-cell-architecture@7.1.5(effect@4.2.1)(typescript@7.1.2)':
     dependencies:
       '@oxc-project/types': 0.161.0
       '@oxlint/plugins': 1.93.0
       effect: 4.2.1
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
 
-  '@systemfsoftware/oxlint-plugin-dmmf-workflow@8.1.4(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-plugin-dmmf-workflow@8.1.4(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.2)':
     dependencies:
       '@oxc-project/types': 0.161.0
       '@oxlint/plugins': 1.93.0
@@ -6457,23 +6332,23 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
       effect: 4.2.1
       oxlint: 1.93.0(oxlint-tsgolint@7.0.2007)
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
     transitivePeerDependencies:
       - oxlint-tsgolint
       - vite-plus
 
-  '@systemfsoftware/oxlint-plugin-effect-platform@3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-plugin-effect-platform@3.0.3(effect@4.2.1)(oxlint-tsgolint@7.0.2007)(typescript@7.1.2)':
     dependencies:
       '@oxc-project/types': 0.161.0
       '@oxlint/plugins': 1.93.0
       effect: 4.2.1
       oxlint: 1.93.0(oxlint-tsgolint@7.0.2007)
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
     transitivePeerDependencies:
       - oxlint-tsgolint
       - vite-plus
 
-  '@systemfsoftware/oxlint-plugin-effect-schema@6.2.1(effect@4.2.1)(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-plugin-effect-schema@6.2.1(effect@4.2.1)(typescript@7.1.2)':
     dependencies:
       '@oxc-project/types': 0.161.0
       '@oxlint/plugins': 1.93.0
@@ -6482,15 +6357,15 @@ snapshots:
       '@pnpm/workspace.root-finder': 1100.1.8
       '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
       effect: 4.2.1
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
 
-  '@systemfsoftware/oxlint-plugin-test-discipline@10.0.1(effect@4.2.1)(typescript@7.1.0-beta)':
+  '@systemfsoftware/oxlint-plugin-test-discipline@10.0.1(effect@4.2.1)(typescript@7.1.2)':
     dependencies:
       '@oxc-project/types': 0.161.0
       '@oxlint/plugins': 1.93.0
       effect: 4.2.1
       oxc-parser: 0.161.0
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
 
   '@systemfsoftware/stryker-framework-interface@0.0.4':
     dependencies:
@@ -6560,7 +6435,7 @@ snapshots:
       '@systemfsoftware/stryker-js-plugin-interface': 21.0.0(effect@4.2.1)
       '@systemfsoftware/stryker-js-plugin-runtime': 9.0.4(effect@4.2.1)
       effect: 4.2.1
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - '@opentelemetry/resources'
@@ -6990,127 +6865,67 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
+  '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-aix-ppc64@7.1.0-beta':
+  '@typescript/typescript-android-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-android-arm64@7.1.0-beta':
+  '@typescript/typescript-darwin-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
+  '@typescript/typescript-darwin-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-arm64@7.1.0-beta':
+  '@typescript/typescript-freebsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.0.2':
+  '@typescript/typescript-freebsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.1.0-beta':
+  '@typescript/typescript-linux-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
+  '@typescript/typescript-linux-arm@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-arm64@7.1.0-beta':
+  '@typescript/typescript-linux-loong64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
+  '@typescript/typescript-linux-mips64el@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-x64@7.1.0-beta':
+  '@typescript/typescript-linux-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.0.2':
+  '@typescript/typescript-linux-riscv64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.1.0-beta':
+  '@typescript/typescript-linux-s390x@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.0.2':
+  '@typescript/typescript-linux-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.1.0-beta':
+  '@typescript/typescript-netbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-loong64@7.0.2':
+  '@typescript/typescript-netbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-loong64@7.1.0-beta':
+  '@typescript/typescript-openbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
+  '@typescript/typescript-openbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-mips64el@7.1.0-beta':
+  '@typescript/typescript-sunos-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
+  '@typescript/typescript-win32-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-ppc64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-linux-riscv64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-linux-riscv64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-linux-s390x@7.0.2':
-    optional: true
-
-  '@typescript/typescript-linux-s390x@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-linux-x64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-linux-x64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-netbsd-arm64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-netbsd-arm64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-netbsd-x64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-netbsd-x64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-openbsd-arm64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-openbsd-arm64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-openbsd-x64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-openbsd-x64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-sunos-x64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-sunos-x64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-win32-arm64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-win32-arm64@7.1.0-beta':
-    optional: true
-
-  '@typescript/typescript-win32-x64@7.0.2':
-    optional: true
-
-  '@typescript/typescript-win32-x64@7.1.0-beta':
+  '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
   '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.8)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
@@ -7240,9 +7055,9 @@ snapshots:
 
   caniuse-lite@1.0.30001823: {}
 
-  capnp-es@0.0.17(typescript@7.1.0-beta):
+  capnp-es@0.0.17(typescript@7.1.2):
     optionalDependencies:
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
 
   capnweb@0.12.0: {}
 
@@ -7313,14 +7128,14 @@ snapshots:
 
   cookie@1.1.1: {}
 
-  cosmiconfig@9.0.2(typescript@7.1.0-beta):
+  cosmiconfig@9.0.2(typescript@7.1.2):
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
       js-yaml: 4.3.2
       parse-json: 5.2.0
     optionalDependencies:
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
 
   cross-spawn@7.0.6:
     dependencies:
@@ -8131,9 +7946,9 @@ snapshots:
   tslib@2.9.1:
     optional: true
 
-  tstyche@8.0.0-rc.0(typescript@7.1.0-beta):
+  tstyche@8.0.0-rc.0(typescript@7.1.2):
     optionalDependencies:
-      typescript: 7.1.0-beta
+      typescript: 7.1.2
 
   turbo@2.11.17:
     optionalDependencies:
@@ -8146,52 +7961,29 @@ snapshots:
 
   type-fest@4.41.0: {}
 
-  typescript@7.0.2:
+  typescript@7.1.2:
     optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.0.2
-      '@typescript/typescript-darwin-arm64': 7.0.2
-      '@typescript/typescript-darwin-x64': 7.0.2
-      '@typescript/typescript-freebsd-arm64': 7.0.2
-      '@typescript/typescript-freebsd-x64': 7.0.2
-      '@typescript/typescript-linux-arm': 7.0.2
-      '@typescript/typescript-linux-arm64': 7.0.2
-      '@typescript/typescript-linux-loong64': 7.0.2
-      '@typescript/typescript-linux-mips64el': 7.0.2
-      '@typescript/typescript-linux-ppc64': 7.0.2
-      '@typescript/typescript-linux-riscv64': 7.0.2
-      '@typescript/typescript-linux-s390x': 7.0.2
-      '@typescript/typescript-linux-x64': 7.0.2
-      '@typescript/typescript-netbsd-arm64': 7.0.2
-      '@typescript/typescript-netbsd-x64': 7.0.2
-      '@typescript/typescript-openbsd-arm64': 7.0.2
-      '@typescript/typescript-openbsd-x64': 7.0.2
-      '@typescript/typescript-sunos-x64': 7.0.2
-      '@typescript/typescript-win32-arm64': 7.0.2
-      '@typescript/typescript-win32-x64': 7.0.2
-
-  typescript@7.1.0-beta:
-    optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.1.0-beta
-      '@typescript/typescript-android-arm64': 7.1.0-beta
-      '@typescript/typescript-darwin-arm64': 7.1.0-beta
-      '@typescript/typescript-darwin-x64': 7.1.0-beta
-      '@typescript/typescript-freebsd-arm64': 7.1.0-beta
-      '@typescript/typescript-freebsd-x64': 7.1.0-beta
-      '@typescript/typescript-linux-arm': 7.1.0-beta
-      '@typescript/typescript-linux-arm64': 7.1.0-beta
-      '@typescript/typescript-linux-loong64': 7.1.0-beta
-      '@typescript/typescript-linux-mips64el': 7.1.0-beta
-      '@typescript/typescript-linux-ppc64': 7.1.0-beta
-      '@typescript/typescript-linux-riscv64': 7.1.0-beta
-      '@typescript/typescript-linux-s390x': 7.1.0-beta
-      '@typescript/typescript-linux-x64': 7.1.0-beta
-      '@typescript/typescript-netbsd-arm64': 7.1.0-beta
-      '@typescript/typescript-netbsd-x64': 7.1.0-beta
-      '@typescript/typescript-openbsd-arm64': 7.1.0-beta
-      '@typescript/typescript-openbsd-x64': 7.1.0-beta
-      '@typescript/typescript-sunos-x64': 7.1.0-beta
-      '@typescript/typescript-win32-arm64': 7.1.0-beta
-      '@typescript/typescript-win32-x64': 7.1.0-beta
+      '@typescript/typescript-aix-ppc64': 7.1.2
+      '@typescript/typescript-android-arm64': 7.1.2
+      '@typescript/typescript-darwin-arm64': 7.1.2
+      '@typescript/typescript-darwin-x64': 7.1.2
+      '@typescript/typescript-freebsd-arm64': 7.1.2
+      '@typescript/typescript-freebsd-x64': 7.1.2
+      '@typescript/typescript-linux-arm': 7.1.2
+      '@typescript/typescript-linux-arm64': 7.1.2
+      '@typescript/typescript-linux-loong64': 7.1.2
+      '@typescript/typescript-linux-mips64el': 7.1.2
+      '@typescript/typescript-linux-ppc64': 7.1.2
+      '@typescript/typescript-linux-riscv64': 7.1.2
+      '@typescript/typescript-linux-s390x': 7.1.2
+      '@typescript/typescript-linux-x64': 7.1.2
+      '@typescript/typescript-netbsd-arm64': 7.1.2
+      '@typescript/typescript-netbsd-x64': 7.1.2
+      '@typescript/typescript-openbsd-arm64': 7.1.2
+      '@typescript/typescript-openbsd-x64': 7.1.2
+      '@typescript/typescript-sunos-x64': 7.1.2
+      '@typescript/typescript-win32-arm64': 7.1.2
+      '@typescript/typescript-win32-x64': 7.1.2
 
   ufo@1.6.4: {}
 
