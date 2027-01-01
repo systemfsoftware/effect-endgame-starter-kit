@@ -165,7 +165,7 @@ The operator runs this once per repository that opts in to deploys. It runs on t
 
 The bootstrap requires `SITE_DOMAIN`: a hostname in a zone on the account, because the CI token's zone grants are scoped to that zone. A copy that serves only on `workers.dev` skips the bootstrap and creates the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets by hand instead.
 
-From `apps/site` in the dev shell, with the operator's own secrets (supplied from Doppler, key named by the operator; never print them):
+From `apps/site` in the dev shell, with the operator's own secrets in the environment (read from a secret store; never print them):
 
 ```bash
 cd apps/site
